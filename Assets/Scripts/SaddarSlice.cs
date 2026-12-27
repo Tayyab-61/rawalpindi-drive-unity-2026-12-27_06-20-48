@@ -122,8 +122,6 @@ public static class SaddarSlice
                 if (city && !city.RoadClear(basePos, 12f)) continue;
                 ShopBuilding(root, basePos, -side*sgn, dir);
                 if (rng.NextDouble() < 0.4) Tree(root, basePos - side*sgn*7.5f + dir*7f);
-                if (rng.NextDouble() < 0.35) ParkedCar(root, basePos - side*sgn*6.8f - dir*6f, rot);
-                if (rng.NextDouble() < 0.22) Rickshaw(root, basePos - side*sgn*6.5f + dir*3f, rot);
                 if (rng.NextDouble() < 0.25) Cart(root, basePos - side*sgn*5.2f, rot);
             }
         int lights = Mathf.FloorToInt(len/38f);
@@ -229,45 +227,6 @@ public static class SaddarSlice
             top.GetComponent<Renderer>().material = MatHelper.Mat(new Color(0.16f,0.42f,0.18f),0f,0.25f);
             Object.Destroy(top.GetComponent<Collider>());
         }
-    }
-    static void ParkedCar(Transform root, Vector3 pos, Quaternion rot)
-    {
-        var car = new GameObject("ParkedCar"); car.transform.SetParent(root,false);
-        car.transform.position = pos; car.transform.rotation = rot;
-        Color paint = new Color((float)rng.NextDouble()*0.7f+0.2f,(float)rng.NextDouble()*0.7f+0.2f,(float)rng.NextDouble()*0.7f+0.2f);
-        MatHelper.Detail(car.transform, "Body", new Vector3(0,0.55f,0), new Vector3(1.5f,0.62f,3.45f), paint, 0.55f, 0.75f);
-        MatHelper.Detail(car.transform, "Cabin", new Vector3(0,1.02f,-0.15f), new Vector3(1.32f,0.48f,1.7f), new Color(0.08f,0.14f,0.22f), 0.85f, 0.92f);
-        MatHelper.Detail(car.transform, "Roof", new Vector3(0,1.29f,-0.15f), new Vector3(1.26f,0.06f,1.6f), paint, 0.55f, 0.8f);
-        foreach (float sx in new[]{-0.66f,0.66f}) foreach (float sz in new[]{1.05f,-1.05f})
-            MatHelper.Cyl(car.transform, "Wheel", new Vector3(sx,0.31f,sz), new Vector3(0.62f,0.16f,0.62f),
-                new Color(0.05f,0.05f,0.06f), new Vector3(0,0,90f), 0f, 0.25f);
-        foreach (float sx in new[]{-0.5f,0.5f})
-        {
-            MatHelper.Detail(car.transform, "Headlight", new Vector3(sx,0.64f,1.74f), new Vector3(0.34f,0.16f,0.04f),
-                new Color(1f,0.96f,0.78f), 0.2f, 0.8f, default(Vector3), true);
-            MatHelper.Detail(car.transform, "TailLight", new Vector3(sx,0.66f,-1.74f), new Vector3(0.34f,0.15f,0.04f),
-                new Color(0.85f,0.06f,0.06f), 0.2f, 0.8f, default(Vector3), true);
-        }
-        var col = car.AddComponent<BoxCollider>(); col.center = new Vector3(0,0.6f,0); col.size = new Vector3(1.5f,1.2f,3.45f);
-    }
-    static void Rickshaw(Transform root, Vector3 pos, Quaternion rot)
-    {
-        var r = new GameObject("RickshawProp"); r.transform.SetParent(root,false);
-        r.transform.position = pos; r.transform.rotation = rot;
-        Color green = new Color(0.08f,0.55f,0.28f);
-        MatHelper.Detail(r.transform, "Cabin", new Vector3(0,0.95f,-0.25f), new Vector3(1.25f,1.15f,1.5f), green, 0.3f, 0.6f);
-        MatHelper.Detail(r.transform, "Canopy", new Vector3(0,1.62f,-0.25f), new Vector3(1.35f,0.1f,1.7f), new Color(0.12f,0.12f,0.13f));
-        MatHelper.Detail(r.transform, "Front", new Vector3(0,0.75f,0.85f), new Vector3(0.85f,0.95f,0.55f), green, 0.3f, 0.6f);
-        MatHelper.Detail(r.transform, "Windscreen", new Vector3(0,1.18f,1.05f), new Vector3(0.75f,0.5f,0.04f),
-            new Color(0.1f,0.18f,0.26f), 0.85f, 0.92f, new Vector3(-14f,0,0));
-        MatHelper.Cyl(r.transform, "Headlight", new Vector3(0,0.78f,1.16f), new Vector3(0.24f,0.05f,0.24f),
-            new Color(1f,0.96f,0.78f), new Vector3(90f,0,0), 0.2f, 0.8f);
-        MatHelper.Cyl(r.transform, "WheelF", new Vector3(0,0.28f,1.0f), new Vector3(0.56f,0.09f,0.56f),
-            new Color(0.05f,0.05f,0.06f), new Vector3(0,0,90f), 0f, 0.25f);
-        foreach (float sx in new[]{-0.58f,0.58f})
-            MatHelper.Cyl(r.transform, "WheelR", new Vector3(sx,0.28f,-0.75f), new Vector3(0.56f,0.09f,0.56f),
-                new Color(0.05f,0.05f,0.06f), new Vector3(0,0,90f), 0f, 0.25f);
-        var col = r.AddComponent<BoxCollider>(); col.center = new Vector3(0,0.8f,0); col.size = new Vector3(1.3f,1.6f,2.3f);
     }
     static void Cart(Transform root, Vector3 pos, Quaternion rot)
     {

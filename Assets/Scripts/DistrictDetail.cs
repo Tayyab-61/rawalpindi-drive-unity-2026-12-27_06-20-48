@@ -126,42 +126,12 @@ public static class DistrictDetail
         var net = city.Network;
         var rng = new System.Random(20261227);
 
-        var carWhite = new Dictionary<Vector2Int, Batch>();
-        var carSilver = new Dictionary<Vector2Int, Batch>();
-        var carBlue = new Dictionary<Vector2Int, Batch>();
-        var carRed = new Dictionary<Vector2Int, Batch>();
-        var carBlack = new Dictionary<Vector2Int, Batch>();
-        var glass = new Dictionary<Vector2Int, Batch>();
-        var tyres = new Dictionary<Vector2Int, Batch>();
-        var rickGreen = new Dictionary<Vector2Int, Batch>();
-        var rickYellow = new Dictionary<Vector2Int, Batch>();
         var stallWood = new Dictionary<Vector2Int, Batch>();
         var stallCloth = new Dictionary<Vector2Int, Batch>();
         var boardRed = new Dictionary<Vector2Int, Batch>();
         var boardBlue = new Dictionary<Vector2Int, Batch>();
         var boardGreen = new Dictionary<Vector2Int, Batch>();
         var poles = new Dictionary<Vector2Int, Batch>();
-        var carBatches = new[] { carWhite, carSilver, carBlue, carRed, carBlack };
-
-        void ParkedVehicle(Vector3 p, Vector3 dir, bool rickshaw)
-        {
-            if (rickshaw)
-            {
-                Get(rickGreen, p).Box(p + Vector3.up * 0.15f, dir, new Vector3(1.3f, 1.15f, 1.8f));
-                Get(rickYellow, p).Box(p + dir * 1.05f + Vector3.up * 0.1f, dir, new Vector3(0.95f, 0.85f, 0.8f));
-                Get(glass, p).Box(p - dir * 0.1f + Vector3.up * 1.05f, dir, new Vector3(1.15f, 0.55f, 1.5f));
-            }
-            else
-            {
-                var body = Get(carBatches[rng.Next(carBatches.Length)], p);
-                body.Box(p + Vector3.up * 0.12f, dir, new Vector3(1.72f, 0.72f, 4.15f));
-                Get(glass, p).Box(p - dir * 0.15f + Vector3.up * 0.78f, dir, new Vector3(1.55f, 0.58f, 2.05f));
-                foreach (float sx in new[] { -0.78f, 0.78f })
-                    foreach (float sz in new[] { -1.35f, 1.35f })
-                        Get(tyres, p).Box(p + new Vector3(dir.z, 0, -dir.x) * sx + dir * sz,
-                            dir, new Vector3(0.18f, 0.62f, 0.62f));
-            }
-        }
 
         void Stall(Vector3 p, Vector3 dir)
         {
@@ -174,13 +144,11 @@ public static class DistrictDetail
                     Get(stallWood, p).Box(p + side * cx + dir * cz, dir, new Vector3(0.07f, 2.25f, 0.07f));
         }
 
-        // Parked cars/rickshaws + generic food stalls along the named
-        // district roads. No colliders: bazaar parking must never trap the
-        // player; virtual barriers already keep driving on the carriageway.
+        // Food stalls remain along the district roads. Vehicles come from TrafficAI.
         string[] stallNames = { "Pakora Stall", "Samosa Point", "Chai Stall",
             "Fruit Chaat", "Dahi Bhallay", "Burger Stall", "Juice Corner",
             "Gol Gappay", "Naan Centre", "BBQ Point" };
-        int stallSigns = 0, parked = 0;
+        int stallSigns = 0;
         foreach (var road in net.roads)
         {
             if (road.points == null) continue;
@@ -188,9 +156,7 @@ public static class DistrictDetail
             bool chakri = ChakriRoads.Contains(road.name);
             bool airport = AirportRoads.Contains(road.name);
             if (!saddar && !chakri && !airport) continue;
-            float parkEvery = saddar ? 30f : 58f;
             float stallEvery = saddar ? 115f : 250f;
-            float sincePark = (float)rng.NextDouble() * parkEvery;
             float sinceStall = 60f + (float)rng.NextDouble() * stallEvery;
             for (int i = 1; i < road.points.Length; i++)
             {
@@ -201,16 +167,7 @@ public static class DistrictDetail
                 if (len < 6f) continue;
                 Vector3 dir = delta / len;
                 Vector3 side = new Vector3(dir.z, 0, -dir.x);
-                sincePark += len; sinceStall += len;
-                if (sincePark > parkEvery && parked < 420)
-                {
-                    sincePark = 0f;
-                    float sign = rng.Next(2) == 0 ? 1f : -1f;
-                    // Half on the footpath edge, like real Saddar parking.
-                    Vector3 p = a + dir * (len * 0.5f) + side * sign * (road.width * 0.5f + 0.35f);
-                    ParkedVehicle(p, dir * (rng.Next(2) == 0 ? 1f : -1f), rng.NextDouble() < 0.3);
-                    parked++;
-                }
+                sinceStall += len;
                 if (sinceStall > stallEvery && len > 16f)
                 {
                     sinceStall = 0f;
@@ -283,22 +240,12 @@ public static class DistrictDetail
                         side * face, area.name.ToUpperInvariant(), Color.white, 0.08f);
             }
 
-        FinishAll(root, carWhite, MatHelper.Mat(new Color(0.92f, 0.92f, 0.9f), 0.5f, 0.7f), "Parked vehicles cell");
-        FinishAll(root, carSilver, MatHelper.Mat(new Color(0.68f, 0.7f, 0.72f), 0.5f, 0.7f), "Parked vehicles cell");
-        FinishAll(root, carBlue, MatHelper.Mat(new Color(0.18f, 0.3f, 0.62f), 0.5f, 0.7f), "Parked vehicles cell");
-        FinishAll(root, carRed, MatHelper.Mat(new Color(0.62f, 0.14f, 0.14f), 0.5f, 0.7f), "Parked vehicles cell");
-        FinishAll(root, carBlack, MatHelper.Mat(new Color(0.12f, 0.12f, 0.14f), 0.5f, 0.7f), "Parked vehicles cell");
-        FinishAll(root, glass, MatHelper.Mat(new Color(0.1f, 0.14f, 0.19f), 0.8f, 0.9f), "Parked vehicle glass cell");
-        FinishAll(root, tyres, MatHelper.Mat(new Color(0.05f, 0.05f, 0.06f), 0f, 0.3f), "Parked vehicle tyres cell");
-        FinishAll(root, rickGreen, MatHelper.Mat(new Color(0.1f, 0.55f, 0.25f), 0.2f, 0.5f), "Parked rickshaws cell");
-        FinishAll(root, rickYellow, MatHelper.Mat(new Color(0.95f, 0.8f, 0.1f), 0.2f, 0.5f), "Parked rickshaws cell");
         FinishAll(root, stallWood, MatHelper.Mat(new Color(0.45f, 0.3f, 0.17f), 0f, 0.25f), "Food stalls cell");
         FinishAll(root, stallCloth, MatHelper.Mat(new Color(0.75f, 0.22f, 0.16f), 0f, 0.3f), "Stall canopies cell");
         FinishAll(root, boardRed, OsmCityBuilder.ShopSignMaterial(new Color(0.82f, 0.2f, 0.14f)), "PoiSign boards cell");
         FinishAll(root, boardBlue, OsmCityBuilder.ShopSignMaterial(new Color(0.08f, 0.32f, 0.68f)), "PoiSign boards cell");
         FinishAll(root, boardGreen, MatHelper.Mat(new Color(0.05f, 0.32f, 0.18f), 0.1f, 0.4f), "PoiSign boards cell");
         FinishAll(root, poles, MatHelper.Mat(new Color(0.32f, 0.35f, 0.36f), 0.4f, 0.4f), "Sign poles cell");
-        Debug.Log("District detail built: " + poiSigns + " real POI signs, " +
-                  parked + " parked vehicles, " + stallSigns + " generic stall signs.");
+        Debug.Log("District detail built: " + poiSigns + " real POI signs, " + stallSigns + " generic stall signs.");
     }
 }

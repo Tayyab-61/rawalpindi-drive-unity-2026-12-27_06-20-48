@@ -14,9 +14,10 @@ public class CameraFollow : MonoBehaviour
     public CameraMode Mode { get; private set; } = CameraMode.Chase; // default peeche se, building mein clip nahi hota
     Vector3 vel;
     float shake;
+    Camera cam;
     readonly RaycastHit[] cameraHits = new RaycastHit[32];
 
-    void Awake() { Instance = this; }
+    void Awake() { Instance = this; cam = GetComponent<Camera>(); }
     bool snapNext = true;
     public void SetTarget(Transform t) { Target = t; snapNext = true; }
     public void SnapBehind() { snapNext = true; }
@@ -24,6 +25,7 @@ public class CameraFollow : MonoBehaviour
     public string CycleMode()
     {
         Mode = (CameraMode)(((int)Mode + 1) % 4);
+        snapNext = true;
         return ModeName;
     }
     public string ModeName =>
@@ -54,7 +56,8 @@ public class CameraFollow : MonoBehaviour
         for (int i=0;i<count;i++)
         {
             var hit = cameraHits[i];
-            if (!hit.transform || hit.transform == Target || hit.transform.IsChildOf(Target)) continue;
+            if (!hit.transform || hit.transform == Target || hit.transform.IsChildOf(Target) ||
+                (hit.rigidbody && hit.rigidbody.transform == Target)) continue;
             limit = Mathf.Min(limit,Mathf.Max(0.2f,hit.distance-0.15f));
         }
         return from + delta/distance*limit;
@@ -93,22 +96,15 @@ public class CameraFollow : MonoBehaviour
                 smooth = 0.02f; fov = 70f;
                 break;
             default: // Chase
-                want = Target.position - fwd * (9.5f + speed * 0.09f) + Vector3.up * 3.6f;
-                lookAt = Target.position + fwd * 6f + Vector3.up * 1.3f;
-                smooth = 0.18f; fov = 62f + Mathf.Clamp(speed * 0.55f, 0, 16f);
+                float distance = bodyLen * 0.5f + (isBike ? 2.4f : 3.1f) + Mathf.Min(speed * 0.045f, 1.6f);
+                float height = (isBike ? 1.75f : 2.15f) + Mathf.Min(speed * 0.012f, 0.4f);
+                want = Target.position - fwd * distance + right * 0.25f + Vector3.up * height;
+                lookAt = Target.position + fwd * (isBike ? 2.2f : 2.8f) + Vector3.up * (isBike ? 0.95f : 1.05f);
+                smooth = 0.12f; fov = 57f + Mathf.Clamp(speed * 0.35f, 0, 9f);
                 break;
         }
 
-        // Building/deewar collision: camera target se want tak raycast, hit ho
-        // to camera ko deewar se pehle rok do (spawn par clip wala masla).
-        if (Mode == CameraMode.Chase || Mode == CameraMode.Front)
-        {
-            Vector3 from = Target.position + Vector3.up * 1.6f;
-            Vector3 toCam = want - from; float dist = toCam.magnitude;
-            if (dist > 0.5f && Physics.Raycast(from, toCam / dist, out var hit, dist, ~(1<<RoadLayers.Barrier), QueryTriggerInteraction.Ignore)
-                && !hit.transform.IsChildOf(Target))
-                want = from + (toCam / dist) * Mathf.Max(2.2f, hit.distance - 0.4f);
-        }
+        if (Mode == CameraMode.Chase || Mode == CameraMode.Front) want = LimitCamera(want);
         if (snapNext || smooth <= 0.03f) { transform.position = want; vel = Vector3.zero; snapNext = false; }
         else transform.position = Vector3.SmoothDamp(transform.position, want, ref vel, smooth);
 
@@ -119,7 +115,6 @@ public class CameraFollow : MonoBehaviour
         }
         if (Mode == CameraMode.Chase || Mode == CameraMode.Front) transform.position = LimitCamera(transform.position);
         transform.LookAt(lookAt);
-        var cam = GetComponent<Camera>();
         if (cam) cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, fov, Time.deltaTime * 3f);
     }
 }
