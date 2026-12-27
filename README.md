@@ -1,0 +1,133 @@
+# Rawalpindi Drive 3D — Unity Project (Roman Urdu Guide)
+
+## ⚠️ UNITY 6 — SAB SE PEHLE YE PARHO (ghalti yahin hoti hai)
+- **New Project NAHI banana. Universal 3D template select NAHI karna.** Wo khaali project hoga, game us mein nahi hogi.
+- Sahi tareeqa: zip extract karo, Unity Hub kholo, **Projects > Add > Add project from disk** dabao, aur extract hua **`rawalpindi-drive-unity`** folder select karo — wohi folder jis ke **andar** `Assets`, `Packages` aur `ProjectSettings` nazar ayen. `Assets` folder select nahi karna.
+- Editor version **6000.7.1f1 LTS** select karke project open karo.
+- Project khul jaye to upar menu: **RawalpindiDrive > Setup Scene**.
+- Agar dialog bole ke Input setting change hui hai, to **Unity Editor band karke dobara kholo**, phir `Assets/Scenes/Main.unity` double-click karke kholo, phir **Play** dabao. (Active Input Handling = Both restart par apply hota hai, warna WASD kaam nahi karega.)
+- Agar phir bhi keyboard na chale: Edit > Project Settings > Player > Other Settings > **Active Input Handling = Both**, Editor restart, Play.
+
+Ye Rawalpindi Drive ka Unity starter project hai, PC par test aur phir Android mobile build ke liye. Engine **Unity** choose kiya hai (Unreal nahi): Unity Personal free hai, halka hai, economy phones par chalta hai, Android AAB banana asan hai. Unreal boht heavy hai, choti phones par game lag karegi.
+
+**Sach baat:** Ye Muse Space wali web game ka exact code nahi hai. Ye alag Unity starter/procedural version hai taake tum apne computer par test kar sako aur mobile app bana sako. APK/AAB abhi bana hua NAHI hai, build tumhare PC par Unity se hoga. Graphics abhi low-poly hain; real models/textures add karne se behtar hongi.
+
+## Game mein kya hai
+- Sirf driver mode, ride-hailing: passenger pickup, fare negotiation (Accept / Counter +20% / Decline), destination, PKR earnings, XP, rating.
+- 4 Pakistani bikes (CD-70 style, 125, YBR, GS-150 style) + 4 economy cars (Mehran, Alto, Cultus, Wagon R style). Naam fictional-ish hain, brand logos nahi hain (Play Store copyright se bachne ke liye).
+- **Real roads:** Main roads real Rawalpindi geography par based hain — Murree Road, Mall Road Saddar, Bank Road, Liaquat Road, Peshawar Road, Airport Road/Chaklala, 6th Road, Committee Chowk, Faizabad, Raja Bazaar, Commercial Market, Satellite Town, Bahria Town, PWD, Scheme 3. `Assets/Resources/rawalpindi_roads.json` mein har road ke real lat/lng waypoints hain (approximate), game unhein Unity world mein convert kar ke road segments banati hai. Pakistani speed breakers, metro pillars (Murree Road), dukaanon ke farzi sign boards, street lights, trees.
+- **High physics:** Unity PhysX Rigidbody + WheelColliders, realistic suspension (spring/damper/travel), tire friction curves, anti-roll bars, downforce, engine torque curve + auto gears/RPM, steering speed ke saath kam, handbrake drift, collision damage + smoke + repair cost, bike lean/wheelie/stoppie, traffic cars + rickshaws. Ye tuned PhysX hai, custom physics engine nahi — lekin driving feel arcade se boht behtar hogi.
+- Mobile on-screen controls + PC par WASD/Space testing. Cash/XP/unlocks PlayerPrefs mein save.
+- **BSI-style physics (Bus Simulator Indonesia jaisi feel):** heavy vehicle feel — naram suspension, mod par body roll, brake/race par pitch sway, weighty steering (ghumne ki speed + centre return speed, speed par max angle kam), gradual throttle/brake (pedal aahista dabta hai), tire grip/drift limits, speed breaker par bounce, takkar par camera shake. **Sach baat:** ye Unity PhysX ko tune kar ke BSI ki feel se inspired banaya gaya hai, BSI ka engine ya code nahi hai.
+- **Front view detail:** Default camera Front three-quarter view hai jismein gari ka front proper detail mein dikhta hai — emissive headlights, indicators, fog lamps, grille chrome slats ke saath, badge, body-colour bumper, number plate (RWP-786), mirrors, windshield, door lines/handles, hubcap walay wheels. Bike par chrome headlight bucket, mudguard, forks, handlebar, mirrors, plate. **CAM button ya C key** se view badlo: Front → Chase → Hood → Cockpit (driver seat, dashboard + steering wheel dikhta hai).
+- **Steering options:** Screen ke upar right side walay button se scheme badlo — **STEERING WHEEL** (on-screen wheel ko ungli se drag kar ke ghumao, chhorne par khud centre wapas), **BUTTONS** (left/right button), **TILT** (phone jhukao). Choice PlayerPrefs mein save hoti hai, agli dafa wohi scheme khulegi.
+- **Hamesha horizontal (landscape):** Game sirf landscape mein chalegi, portrait band hai. Code `Screen.orientation = LandscapeLeft` + autorotate sirf landscape left/right lock karta hai, aur Android Player Settings mein default orientation bhi LandscapeLeft set hoti hai (menu wala step).
+
+## Step 1: Unity install karo (free)
+1. unity.com se **Unity Hub** download/install karo, free Unity account banao, Personal license activate karo.
+2. Hub mein Installs > Install Editor: **Unity 6.7 LTS (6000.7.1f1)**. Ye fixed version isi editor ke hisab se hai (dekho FIX-NOTES.md).
+3. Install ke waqt modules tick karo: **Android Build Support**, us ke andar **Android SDK & NDK Tools** aur **OpenJDK**. Ye lazmi hai warna Android build nahi hogi.
+
+## Step 2: Project kholo
+1. Zip ko unzip karo. Unity Hub > Open > unzip hue `rawalpindi-drive-unity` folder ko select karo. Dhyaan do: wohi folder select karna hai jiske andar `Assets`, `Packages` aur `ProjectSettings` nazar ayen.
+2. Project sirf Unity built-in UI (uGUI) aur built-in TextMesh use karta hai, koi paid/external asset nahi. Pehli dafa Unity import karega, kuch minute lag sakte hain.
+3. Editor **6000.7.1f1 LTS** select karo, version mismatch nahi ayega.
+
+## Step 3: Scene banao aur test karo
+1. Unity menu: **RawalpindiDrive > Setup Scene** — scene ban jayegi (`Assets/Scenes/Main.unity`), Bootstrap object ke saath. Saari game runtime par code se banti hai, is liye scene khali lagna normal hai.
+2. Play dabao. Vehicle select screen ayegi, CD-70 ya Mehran free hai. Phir **GO ONLINE** dabao, ride offer ayega. WASD ya arrow keys drive, Space handbrake, H horn, R flip reset, **C camera view** (Front/Chase/Hood/Cockpit). Game window landscape (horizontal) rakho, phone par khud landscape lock ho jayegi.
+3. Steering test: default on-screen steering wheel mouse se drag kar ke ghumao; upar right button se BUTTONS ya TILT scheme bhi try karo (TILT sirf asal phone par chalega, PC par nahi).
+4. Ride offer ayega: Accept/Counter/Decline. Yellow marker pickup, green destination.
+
+## Step 4: Android build (AAB)
+1. Menu: **RawalpindiDrive > Set Android Player Settings** — package name `com.tayyabali.rawalpindidrive`, IL2CPP, ARM64, min SDK 26, AAB on ho jayega. Package name badalna hai to yahin badlo, lekin Play Store par pehli upload ke baad package name kabhi change nahi hota.
+2. File > Build Settings > Android select > Switch Platform.
+3. Player Settings > Publishing Settings > **Keystore**: Create New, password aur alias set karo. **Keystore file aur password ka backup lazmi rakho** (Google Drive + USB). Keystore kho gaya to app update kabhi nahi kar sakoge.
+4. Version: Player Settings mein Version `1.0`, Bundle Version Code `1`. Har update par version code barhana hai.
+5. Build dabao, `.aab` file banegi. Phone par test ke liye Build Settings mein "Build App Bundle" off kar ke APK bana kar install kar lo pehle.
+
+## Physics settings (high physics ke liye)
+- Edit > Project Settings > Time: Fixed Timestep `0.016` (code bhi set karta hai).
+- Physics settings: Default Solver Iterations 12, Velocity Iterations 4 (code set karta hai).
+- Player vehicle par Continuous Collision Detection on hai (code mein), taake tez speed par deewar ke paar na nikle.
+
+## Graphics / Full HD sach baat
+- Code 1080p render, 4x anti-aliasing, soft shadows set karta hai. Lekin **procedural low-poly models GTA jaisay nahi lagenge** — ye code se bani simple shapes hain, paid 3D models nahi. Full HD ka matlab resolution hai, graphics quality phone par depend karti hai.
+- Behtar graphics ke liye: Unity Asset Store se **free** city/vehicle packs import karo, VehicleFactory ke procedural models un prefabs se replace karo, URP post-processing (Bloom, Color Adjustments) lagao, achi skybox aur textures use karo.
+- Performance tiers: low-end phone par shadows off / resolution 720p, mid par 1080p shadows medium, high par sab on. Quality Settings mein 3 tiers bana kar device ke hisab se select karo.
+
+## Real roads exact karna (OpenStreetMap)
+Abhi main roads real layout par hain lekin waypoints approximate hain. Har gali exact chahiye to:
+1. overpass-turbo.eu kholo, Rawalpindi area select karo, query: `way["highway"]({{bbox}}); out geom;`
+2. Export > GeoJSON download karo.
+3. GeoJSON ki har LineString ko `rawalpindi_roads.json` format mein convert karo (name, width, points lat/lng) aur file extend/replace karo. Game khud roads bana degi.
+4. **Attribution lazmi:** game credits mein likho "Map data © OpenStreetMap contributors" (ODbL license).
+
+## Files
+- `Assets/Scripts/` — saara game code (Bootstrap, GameManager, CityGenerator, VehicleController, BikeController, VehicleFactory, PassengerSystem, TrafficAI, CameraFollow, HUD, SteeringWheelUI, VehicleSelectUI, MobileControls, SoundManager, SaveSystem, DayNightCycle, RoadData)
+- `Assets/Editor/SetupScene.cs` — menu items
+- `Assets/Resources/rawalpindi_roads.json` — real road data
+- `PLAYSTORE-GUIDE.md` — Play Store live karne ki mukammal guide
+- `PRIVACY-POLICY-TEMPLATE.md` — privacy policy template
+
+
+## Common errors aur hal
+- **Scene khali hai / kuch nazar nahi aa raha:** Pehle menu `RawalpindiDrive > Setup Scene` chalao, phir Play dabao. Poori city code se runtime par banti hai, is liye Editor scene khali lagna normal hai.
+- **Android option Build Settings mein nahi hai:** Unity Hub > Installs > apni Unity version ke gear icon > Add modules > Android Build Support, Android SDK & NDK Tools aur OpenJDK install karo.
+- **Pink materials:** Is starter mein URP package nahi hai, built-in Standard shader use hota hai. Agar pink aye to project band karke `Library` folder delete karo aur dobara open karo, Unity dobara import kar lega.
+- **Vehicle ulta gir gaya:** `R` dabao, vehicle seedha ho jayega.
+- **Ride offer nahi aa raha:** Vehicle select karne ke baad `GO ONLINE` lazmi dabao.
+- **APK phone par install nahi ho raha:** Phone Settings mein unknown apps install allow karo, aur check karo ke build ARM64 hai. Purani app uninstall karke dobara try karo.
+- **Build error SDK/NDK ka hai:** Edit > Preferences > External Tools mein Android SDK, NDK aur JDK ke paths check karo, teeno Unity Hub se installed hone chahiye.
+- **Game slow hai:** Game view resolution kam karo, Quality Settings mein shadows kam/off karo. Low-end phone par 720p behtar chalega.
+
+## English quick summary
+Open this folder in Unity Hub with Unity 6.7 LTS (6000.7.1f1) (Android Build Support + SDK/NDK + OpenJDK installed), run menu **RawalpindiDrive > Setup Scene**, press Play, pick a bike/car, tap **GO ONLINE**, accept a ride, follow the marker, and earn PKR. Build an APK for phone testing or an AAB for Play Store from File > Build Settings > Android.
+
+## Saddar high-graphics slice (naya update)
+Pehle sirf **Saddar (Mall Road)** ko detailed banaya gaya hai, baaki sheher
+abhi purani simple procedural look par hai. Player ab Saddar mein spawn hota
+hai taake detailed area pehle dikhe.
+- Worn asphalt texture (patches, cracks, dust), faded lane paint, potholes,
+  dusty road edges, yellow/black striped speed breakers.
+- Concrete footpaths, alternating green/white kerb segments, zebra crossing,
+  traffic signal.
+- Shopfront buildings: facade texture, shutters, fictional sign boards
+  (Pindi Chai Dhaba, Raja Mobile Plaza waghera), awnings, AC units, rooftop
+  water tanks, parapets.
+- Hanging wires (sag walay), street lights, metro pillars (east end),
+  rickshaw/fruit-cart props, parked cars, behtar trees.
+- Warm late-afternoon lighting, halki dust fog, soft shadows, slow day cycle.
+- Alto/CD70 placeholders behtar: character line, side indicators, tank stripe,
+  chain cover, rider legs/shoes. **Sach baat:** ye abhi bhi code-built low-poly
+  hain; AI expected pictures jaisi realism ke liye proper 3D models, real
+  textures aur animations chahiyein (dekho `ASSETS-LICENSES.md`).
+- Textures `Assets/Resources/Textures/` mein hain (procedural, license-safe).
+  ambientCG/Poly Haven CC0 textures same naam se replace kar sakte ho.
+- Test: menu **RawalpindiDrive > Setup Scene**, Play, vehicle select karo —
+  Saddar Mall Road par spawn hoge. WASD drive, GO ONLINE ride lo.
+- Agla step: real CD70/Mehran models (buy/custom), Mixamo rider animation,
+  freesound CC0 horn/engine sounds, phir yehi detail Commercial Market aur
+  Raja Bazaar par repeat karo.
+
+## Manual test checklist (har angle, isi order mein test karo)
+1. Play dabao, vehicle select screen saaf dikhe, koi button kata hua na ho.
+2. CD-70 select karo: bike Saddar road ki lane mein seedhi khari ho,
+   building mein phansi na ho, roads grey/asphalt hon, **pink kuch na ho**.
+3. WASD se drive karo, steering wheel mouse se drag karo, Space handbrake.
+4. Shop sign boards aur number plate seedha parha jaye, ulta na ho.
+5. C key / CAM button se chaaron camera views check karo.
+6. Gaari deewar ki taraf le ja kar phansao, phir **RESET CAR** button dabao:
+   gaari road par seedhi wapas aani chahiye. R key bhi try karo.
+7. GO ONLINE dabao: ride offer aye, COUNTER +20% try karo, phir ACCEPT.
+8. Yellow marker par passenger tak jao (target distance kam hota jaye),
+   phir green destination par jao: paisay/XP barhne chahiyein.
+9. Ride ke darmiyan RESET CAR dabao: ride cancel nahi honi chahiye.
+10. Speed breaker par tez guzro: suspension bounce mehsoos ho.
+11. Traffic car/rickshaw ke peeche chalo: wo road par chalein, building
+    ke andar na ghusein.
+12. H horn, phir game band kar ke dobara Play: cash/XP/rating save hon.
+13. Ek car (Mehran/Alto) select kar ke steps 2-6 dobara check karo.
+14. Android ke liye: menu RawalpindiDrive > Set Android Player Settings,
+    phir Build Settings > Android > APK bana kar phone par test karo.
+Koi step fail ho to usi screen ka screenshot bhej do.

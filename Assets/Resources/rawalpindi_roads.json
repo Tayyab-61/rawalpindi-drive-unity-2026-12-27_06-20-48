@@ -1,0 +1,375 @@
+{
+ "note": "Approximate REAL Rawalpindi main-road layout (lat/lng waypoints, best-effort). For exact every-street geometry import OpenStreetMap via Overpass Turbo GeoJSON and extend this file. Map data (c) OpenStreetMap contributors, ODbL.",
+ "originLat": 33.595,
+ "originLng": 73.055,
+ "worldScale": 0.35,
+ "roads": [
+  {
+   "name": "Murree Road",
+   "width": 22,
+   "points": [
+    {
+     "lat": 33.665,
+     "lng": 73.085
+    },
+    {
+     "lat": 33.652,
+     "lng": 73.078
+    },
+    {
+     "lat": 33.64,
+     "lng": 73.072
+    },
+    {
+     "lat": 33.623,
+     "lng": 73.065
+    },
+    {
+     "lat": 33.61,
+     "lng": 73.06
+    },
+    {
+     "lat": 33.598,
+     "lng": 73.056
+    },
+    {
+     "lat": 33.588,
+     "lng": 73.052
+    }
+   ]
+  },
+  {
+   "name": "Mall Road Saddar",
+   "width": 18,
+   "points": [
+    {
+     "lat": 33.59,
+     "lng": 73.038
+    },
+    {
+     "lat": 33.593,
+     "lng": 73.048
+    },
+    {
+     "lat": 33.596,
+     "lng": 73.056
+    },
+    {
+     "lat": 33.6,
+     "lng": 73.066
+    },
+    {
+     "lat": 33.604,
+     "lng": 73.076
+    }
+   ]
+  },
+  {
+   "name": "Bank Road",
+   "width": 12,
+   "points": [
+    {
+     "lat": 33.598,
+     "lng": 73.052
+    },
+    {
+     "lat": 33.594,
+     "lng": 73.054
+    },
+    {
+     "lat": 33.59,
+     "lng": 73.055
+    }
+   ]
+  },
+  {
+   "name": "Liaquat Road",
+   "width": 14,
+   "points": [
+    {
+     "lat": 33.623,
+     "lng": 73.065
+    },
+    {
+     "lat": 33.616,
+     "lng": 73.058
+    },
+    {
+     "lat": 33.61,
+     "lng": 73.06
+    },
+    {
+     "lat": 33.602,
+     "lng": 73.062
+    }
+   ]
+  },
+  {
+   "name": "Peshawar Road",
+   "width": 20,
+   "points": [
+    {
+     "lat": 33.59,
+     "lng": 73.038
+    },
+    {
+     "lat": 33.595,
+     "lng": 73.015
+    },
+    {
+     "lat": 33.6,
+     "lng": 72.99
+    },
+    {
+     "lat": 33.605,
+     "lng": 72.965
+    }
+   ]
+  },
+  {
+   "name": "Airport Road Chaklala",
+   "width": 18,
+   "points": [
+    {
+     "lat": 33.61,
+     "lng": 73.07
+    },
+    {
+     "lat": 33.605,
+     "lng": 73.085
+    },
+    {
+     "lat": 33.6,
+     "lng": 73.1
+    },
+    {
+     "lat": 33.595,
+     "lng": 73.115
+    }
+   ]
+  },
+  {
+   "name": "6th Road",
+   "width": 16,
+   "points": [
+    {
+     "lat": 33.64,
+     "lng": 73.072
+    },
+    {
+     "lat": 33.643,
+     "lng": 73.062
+    },
+    {
+     "lat": 33.646,
+     "lng": 73.052
+    }
+   ]
+  },
+  {
+   "name": "Commercial Market Road",
+   "width": 12,
+   "points": [
+    {
+     "lat": 33.646,
+     "lng": 73.052
+    },
+    {
+     "lat": 33.642,
+     "lng": 73.058
+    },
+    {
+     "lat": 33.638,
+     "lng": 73.064
+    }
+   ]
+  },
+  {
+   "name": "Satellite Town Link",
+   "width": 14,
+   "points": [
+    {
+     "lat": 33.64,
+     "lng": 73.072
+    },
+    {
+     "lat": 33.646,
+     "lng": 73.062
+    },
+    {
+     "lat": 33.652,
+     "lng": 73.055
+    }
+   ]
+  },
+  {
+   "name": "Raja Bazaar Road",
+   "width": 10,
+   "points": [
+    {
+     "lat": 33.616,
+     "lng": 73.058
+    },
+    {
+     "lat": 33.614,
+     "lng": 73.052
+    },
+    {
+     "lat": 33.612,
+     "lng": 73.046
+    }
+   ]
+  },
+  {
+   "name": "Scheme 3 Road",
+   "width": 14,
+   "points": [
+    {
+     "lat": 33.604,
+     "lng": 73.076
+    },
+    {
+     "lat": 33.596,
+     "lng": 73.092
+    },
+    {
+     "lat": 33.59,
+     "lng": 73.105
+    }
+   ]
+  },
+  {
+   "name": "PWD Road",
+   "width": 16,
+   "points": [
+    {
+     "lat": 33.59,
+     "lng": 73.105
+    },
+    {
+     "lat": 33.58,
+     "lng": 73.12
+    },
+    {
+     "lat": 33.568,
+     "lng": 73.132
+    }
+   ]
+  },
+  {
+   "name": "Bahria Town Link",
+   "width": 18,
+   "points": [
+    {
+     "lat": 33.568,
+     "lng": 73.132
+    },
+    {
+     "lat": 33.55,
+     "lng": 73.12
+    },
+    {
+     "lat": 33.532,
+     "lng": 73.108
+    },
+    {
+     "lat": 33.518,
+     "lng": 73.1
+    }
+   ]
+  },
+  {
+   "name": "Faizabad Link",
+   "width": 20,
+   "points": [
+    {
+     "lat": 33.665,
+     "lng": 73.085
+    },
+    {
+     "lat": 33.672,
+     "lng": 73.095
+    },
+    {
+     "lat": 33.678,
+     "lng": 73.108
+    }
+   ]
+  },
+  {
+   "name": "Committee Chowk Underpass",
+   "width": 16,
+   "points": [
+    {
+     "lat": 33.628,
+     "lng": 73.068
+    },
+    {
+     "lat": 33.623,
+     "lng": 73.065
+    },
+    {
+     "lat": 33.618,
+     "lng": 73.062
+    }
+   ]
+  }
+ ],
+ "areas": [
+  {
+   "name": "Saddar",
+   "lat": 33.595,
+   "lng": 73.055
+  },
+  {
+   "name": "Raja Bazaar",
+   "lat": 33.614,
+   "lng": 73.052
+  },
+  {
+   "name": "Satellite Town",
+   "lat": 33.648,
+   "lng": 73.058
+  },
+  {
+   "name": "Bahria Town",
+   "lat": 33.522,
+   "lng": 73.102
+  },
+  {
+   "name": "Commercial Market",
+   "lat": 33.642,
+   "lng": 73.058
+  },
+  {
+   "name": "Committee Chowk",
+   "lat": 33.623,
+   "lng": 73.065
+  },
+  {
+   "name": "Faizabad",
+   "lat": 33.665,
+   "lng": 73.085
+  },
+  {
+   "name": "Chaklala",
+   "lat": 33.6,
+   "lng": 73.1
+  },
+  {
+   "name": "PWD",
+   "lat": 33.57,
+   "lng": 73.13
+  },
+  {
+   "name": "Scheme 3",
+   "lat": 33.592,
+   "lng": 73.1
+  },
+  {
+   "name": "6th Road",
+   "lat": 33.643,
+   "lng": 73.062
+  }
+ ]
+}
