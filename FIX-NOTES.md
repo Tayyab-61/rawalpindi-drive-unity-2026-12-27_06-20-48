@@ -454,3 +454,55 @@ area board us ki jagah Ranial (road par) rakha.
 9. RESET CAR, GO ONLINE ride Old Airport side par try karo.
 10. Aakhir mein teeno routes yaad karo: Faizabad, Chakri Road, Old
     Airport — jo bhi jagah asal se mukhtalif lage, screenshot bhej do.
+
+## Enter/exit + NPC pedestrians + performance (27 Dec 2026)
+### Kya bana
+1. **PlayerOnFoot state machine** (Driving/Exiting/OnFoot/Entering):
+   car driver door hinge animation, seated->standing blend, bike leg-swing
+   mount/dismount, walk-to-door enter sequence. Character procedural
+   articulated low-poly hai (HumanoidVisual: shoulder/elbow/hip/knee
+   pivots, walk/run/idle/sit poses, Pakistani dress). Mixamo download nahi
+   kiya (login chahiye), animation code se eased hai.
+2. **On-foot movement:** WASD camera-relative + bottom-left joystick,
+   Shift/RUN button, CharacterController collision. Pedestrian physics
+   layer (11) road barriers ko ignore karti hai taake footpath/crossing
+   chal sake, lekin buildings/ground/vehicle collide karte hain.
+3. **Camera/HUD:** on-foot third-person camera heading follow + building
+   collision limiter. EXIT/ENTER VEHICLE button top-left column mein
+   (GO ONLINE/HORN/RESET ke neeche, overlap nahi), joystick+RUN sirf
+   paidal mode mein, GAS/BRAKE/wheel paidal mode mein chhup jate hain.
+4. **Ride rules:** paidal GO ONLINE block hai, active ride pause rehti hai
+   (pickup/drop-off trigger nahi hota), vehicle controls disabled + brake
+   hold, RESET CAR character ko vehicle ke paas le aata hai.
+5. **PedestrianSystem:** fixed pool 64, quality caps Low 20 / Medium 36 /
+   High 52 / Ultra 64, spawn radius 85-170 m. Footpath walking OSM road
+   graph par, wide roads/markets par zyada crowd, ~1/3 crossing agents:
+   kerb par wait, traffic/player gap check, zebra stripes instanced,
+   traffic yield (TrafficAI CrossingPoints parhta hai), player vehicle se
+   step-aside, NPC separation. Men/women modest modern dress variants,
+   procedural arm/leg swing + bob.
+6. **Performance:** NPC rendering GPU-instanced by shared palette material
+   (~20 batches, shadow off, frustum + distance culling, LOD detail 85 m
+   ke baad kam, update throttling near/mid/far = 1/2/4 frames, FPS
+   governor crowd cap ghata/barha sakta hai). Traffic respawn ab spatial
+   grid use karta hai (16k segments scan khatam). Android physics 50 Hz
+   (editor 60 Hz), solver iterations 10/4. Streaming/traffic/NPC focus
+   paidal mode mein character ko follow karta hai.
+
+### Test checklist (isi order mein)
+1. Pull karo, Unity 6000.7.1f1, Console red error na ho, Play, car select.
+2. Gaari roko, F dabao: door khule, character utre, door band ho.
+   Chalti gaari mein F dabao: message aye ke pehle roko.
+3. WASD + joystick se footpath par chalo, Shift/RUN se bhaago, building
+   mein ghusne ki koshish karo (collision rokay), road cross karo
+   (barrier paidal ko na rokay).
+4. GO ONLINE paidal dabao: block message aye. Ride le kar paidal utro:
+   pickup trigger na ho, wapas bethne par ride wahin se chale.
+5. Gaari se door ja kar F dabao: "too far" message. Qareeb aa kar F:
+   character door tak chale, door khule, bethay, door band, driving on.
+6. Bike select kar ke utro/betho: leg-swing animation dekho, purana
+   rider visual paidal mode mein gayab ho.
+7. Saddar/Murree Road par NPCs dekho: footpath par chalte, zebra par
+   ruk kar cross karte, traffic un ke liye rukti/slow hoti hai.
+8. Graphics quality Low/Ultra badal kar NPC count ka farq dekho.
+9. RESET CAR paidal aur driving dono mode mein try karo. GPS/ride normal.

@@ -228,7 +228,7 @@ public class CityStreaming : MonoBehaviour
     void Refresh(bool force)
     {
         var gm = GameManager.Instance;
-        Vector3 player = gm && gm.Player ? gm.Player.transform.position
+        Vector3 player = gm && gm.Player ? gm.FocusPosition
             : gm && gm.City ? GeoConvert.ToWorld(33.59784, 73.05148, gm.City.Network)
             : Vector3.zero;
         foreach (var item in items)

@@ -3,7 +3,15 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     public GameObject Player; public PassengerSystem Passengers; public CityGenerator City; public NavigationSystem Navigation;
+    public PlayerOnFoot OnFootSystem; public PedestrianSystem Pedestrians;
     CameraFollow camFollow; Vector3 spawnPos; Quaternion spawnRot;
+    // True while the character is out of the vehicle (or getting out).
+    public bool OnFoot => OnFootSystem && OnFootSystem.IsOnFoot;
+    // Streaming/traffic/NPCs follow the character on foot, vehicle otherwise.
+    public Vector3 FocusPosition => OnFoot && OnFootSystem.Character
+        ? OnFootSystem.Character.position
+        : Player ? Player.transform.position
+        : City ? GeoConvert.ToWorld(33.59784, 73.05148, City.Network) : Vector3.zero;
     void Awake()
     {
         Instance = this;
@@ -14,7 +22,10 @@ public class GameManager : MonoBehaviour
         Screen.autorotateToLandscapeLeft = true;
         Screen.autorotateToLandscapeRight = true;
         // Physics quality: fixed timestep + solver (also set in Project Settings, see guide)
-        Time.fixedDeltaTime = 0.016f; Physics.defaultSolverIterations = 12; Physics.defaultSolverVelocityIterations = 4;
+        // 50 Hz physics on Android (was ~62 Hz): same feel, fewer solver
+        // steps per frame on mobile. Editor/desktop keeps 60 Hz.
+        Time.fixedDeltaTime = Application.isMobilePlatform && !Application.isEditor ? 0.02f : 0.0167f;
+        Physics.defaultSolverIterations = 10; Physics.defaultSolverVelocityIterations = 4;
         Application.targetFrameRate = 60;
         // Full HD render target on capable phones; lower tiers in guide
 
@@ -42,6 +53,9 @@ public class GameManager : MonoBehaviour
         gameObject.AddComponent<CityStreaming>().Init(city.transform);
         var traffic = gameObject.AddComponent<TrafficAI>(); traffic.Init(city, 42);
         gameObject.AddComponent<TrafficInstanceRenderer>().Init(traffic,cam,cam.GetComponent<CinematicRenderer>());
+        OnFootSystem = gameObject.AddComponent<PlayerOnFoot>();
+        Pedestrians = gameObject.AddComponent<PedestrianSystem>();
+        Pedestrians.Init(city, cam, cam.GetComponent<CinematicRenderer>(), traffic);
     }
     // Mall Road Saddar segment (33.593,73.048)->(33.596,73.056) par saaf lane
     // spawn dhoondo. Purana fixed spawn road centre se 15.4m side par tha,
@@ -89,7 +103,9 @@ public class GameManager : MonoBehaviour
         FindSpawn(out spawnPos, out spawnRot);
         Player = VehicleFactory.Build(p, spawnPos, spawnRot);
         Player.AddComponent<VehicleLighting>();
+        OnFootSystem?.AttachVehicle(Player, p);
         camFollow.SetTarget(Player.transform);
+        HUD.Instance?.RefreshMode();
         HUD.Instance?.ShowMessage(p.displayName + "  is ready. Tap GO ONLINE for a ride.");
         HUD.Instance?.RefreshStats();
     }
@@ -113,13 +129,16 @@ public class GameManager : MonoBehaviour
         Player.transform.SetPositionAndRotation(pos, rot);
         if (rb) { rb.linearVelocity = Vector3.zero; rb.angularVelocity = Vector3.zero; rb.WakeUp(); }
         MobileControls.Reset();
+        OnFootSystem?.OnVehicleReset();
         camFollow?.SnapBehind();
         HUD.Instance?.ShowMessage("Vehicle reset on the nearest road.");
     }
     public void CycleCamera()
     {
+        if (OnFoot) { HUD.Instance?.ShowMessage("On-foot camera. Enter the vehicle for driving views."); return; }
         if (camFollow) HUD.Instance?.ShowMessage(camFollow.CycleMode());
     }
+    public void ToggleEnterExit() => OnFootSystem?.Toggle();
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.R)) ResetCar(); // screen par RESET CAR button bhi hai

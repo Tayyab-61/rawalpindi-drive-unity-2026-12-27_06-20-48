@@ -21,6 +21,9 @@ public class PassengerSystem : MonoBehaviour
         }
         var player=GameManager.Instance?GameManager.Instance.Player:null;
         if(!player) return;
+        // On foot: ride state is preserved but pickup/drop-off cannot
+        // trigger until the player is back in the vehicle.
+        if(GameManager.Instance.OnFoot) return;
         float speed=player.GetComponent<Rigidbody>().linearVelocity.magnitude*3.6f;
         if(Current==State.ToPickup && Vector3.Distance(player.transform.position,pickup)<7 && speed<8)
         {
@@ -84,6 +87,11 @@ public class PassengerSystem : MonoBehaviour
     }
     public void ToggleOnline()
     {
+        if(GameManager.Instance && GameManager.Instance.OnFoot)
+        {
+            HUD.Instance?.ShowMessage("Enter your vehicle first, then GO ONLINE.");
+            return;
+        }
         IsOnline=!IsOnline; timer=1.5f;
         if(!IsOnline && Current==State.Offered){Current=State.Idle; HUD.Instance?.HideOffer();}
         HUD.Instance?.ShowMessage(IsOnline?"Online. Waiting for a ride.":"You are offline.");

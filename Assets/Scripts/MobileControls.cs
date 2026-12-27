@@ -11,6 +11,9 @@ public static class MobileControls
     public static float WheelSteer;  // Steering Wheel scheme (-1..1, analog)
     public static float Throttle;    // GAS / BRAKE buttons (-1..1)
     public static bool Brake, Handbrake;
+    // On-foot joystick (HUD writes, PlayerOnFoot reads).
+    public static float WalkX, WalkY;
+    public static bool Run;
 
     static ControlScheme scheme = ControlScheme.SteeringWheel;
     static bool loaded;
@@ -29,7 +32,7 @@ public static class MobileControls
         Scheme == ControlScheme.SteeringWheel ? "STEERING WHEEL" :
         Scheme == ControlScheme.Buttons ? "BUTTONS" : "TILT";
 
-    public static void Reset() { Steer = 0; WheelSteer = 0; Throttle = 0; Brake = false; Handbrake = false; }
+    public static void Reset() { Steer = 0; WheelSteer = 0; Throttle = 0; Brake = false; Handbrake = false; WalkX = 0; WalkY = 0; Run = false; }
 
     public static float GetSteer()
     {

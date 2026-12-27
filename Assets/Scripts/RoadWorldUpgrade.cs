@@ -18,6 +18,7 @@ public static class RoadLayers
     public const int Player = 8;
     public const int Barrier = 9;
     public const int Traffic = 10;
+    public const int Pedestrian = 11;
 
     public static void Setup()
     {
@@ -29,6 +30,12 @@ public static class RoadLayers
         // Traffic vehicles do not pile into each other physically; their
         // following logic handles spacing. Player <-> Traffic still collides.
         Physics.IgnoreLayerCollision(Traffic, Traffic, true);
+        // On-foot character: road-edge barriers must not block footpaths or
+        // crossings, and traffic must not shove the character. Buildings,
+        // ground (layer 0) and the player vehicle still collide.
+        Physics.IgnoreLayerCollision(Pedestrian, Barrier, true);
+        Physics.IgnoreLayerCollision(Pedestrian, Traffic, true);
+        Physics.IgnoreLayerCollision(Pedestrian, Pedestrian, true);
     }
 
     public static void SetLayerRecursive(GameObject go, int layer)
@@ -197,7 +204,7 @@ public class RoadBarrierSystem : MonoBehaviour
         if (pool == null || !gm || !gm.Player) return;
         if (Time.time < nextUpdate) return;
         nextUpdate = Time.time + 0.4f;
-        Vector3 player = gm.Player.transform.position;
+        Vector3 player = gm.FocusPosition;
 
         // Stream barrier chunks near the player into the pool (nearest first).
         var candidates = new List<(float dist, int index)>();
@@ -232,8 +239,10 @@ public class RoadBarrierSystem : MonoBehaviour
         // network (physics glitch, barrier gap), put it back on the road.
         resetCooldown -= 0.4f;
         Vector3 flat = player; flat.y = 0;
-        bool offRoad = player.y < -4f ||
-            (NearestRoadDistance(flat, out float dist, out float half) && dist > half + 7f);
+        // Off-road safety net is for the vehicle only; on foot the player
+        // may legitimately be on footpaths, in markets, anywhere.
+        bool offRoad = !gm.OnFoot && (player.y < -4f ||
+            (NearestRoadDistance(flat, out float dist, out float half) && dist > half + 7f));
         if (offRoad && resetCooldown <= 0f)
         {
             resetCooldown = 4f;

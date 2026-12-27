@@ -8,6 +8,7 @@ using UnityEngine;
 public class VehicleController : MonoBehaviour
 {
     public VehicleProfile Profile; WheelCollider[] wheels; Transform[] visuals;
+    public bool ControlsEnabled = true; // false while player is on foot
     Rigidbody rb; public float SpeedKmh { get; private set; } public int Gear { get; private set; } = 1;
     public float Rpm01 { get; private set; } public float Damage { get; private set; } // 0..100
     float steerSmooth, throttleSmooth, brakeSmooth, gearCooldown; ParticleSystem smoke;
@@ -36,6 +37,13 @@ public class VehicleController : MonoBehaviour
     void FixedUpdate()
     {
         if (wheels == null) return;
+        if (!ControlsEnabled)
+        {
+            // Parked: hold the brakes, no throttle/steering input.
+            SpeedKmh = rb.linearVelocity.magnitude * 3.6f;
+            foreach (var wc in wheels) { wc.motorTorque = 0f; wc.brakeTorque = Profile.brakeTorque; }
+            return;
+        }
         // Gradual throttle/brake: pedal aahista dabta hai, heavy vehicle feel.
         float throttleTarget = MobileControls.GetThrottle();
         float rate = Mathf.Abs(throttleTarget) > Mathf.Abs(throttleSmooth) ? 1.7f : 3.2f;

@@ -19,9 +19,19 @@ public class TrafficAI : MonoBehaviour
 
     readonly List<Agent> agents = new List<Agent>();
     readonly Dictionary<Vector2Int, List<int>> adjacency = new Dictionary<Vector2Int, List<int>>();
+    readonly Dictionary<Vector2Int, List<int>> segGrid = new Dictionary<Vector2Int, List<int>>();
+    const float GridCell = 100f;
+    readonly HashSet<int> seenScratch = new HashSet<int>();
+    static Vector2Int GridKey(Vector3 p) =>
+        new Vector2Int(Mathf.FloorToInt(p.x / GridCell), Mathf.FloorToInt(p.z / GridCell));
     readonly System.Random rng = new System.Random(99);
     CityGenerator city;
     float respawnTimer;
+
+    // Snapshot for PedestrianSystem gap checks (preallocated, no GC).
+    public readonly Vector3[] AgentPositions = new Vector3[64];
+    public readonly Vector3[] AgentForwards = new Vector3[64];
+    public int AgentCount { get; private set; }
 
     public void CollectVisualRoots(List<GameObject> roots)
     {
@@ -50,6 +60,19 @@ public class TrafficAI : MonoBehaviour
             }
         }
 
+        for (int i = 0; i < city.RoadSegments.Count; i++)
+        {
+            var s = city.RoadSegments[i];
+            var min = GridKey(Vector3.Min(s[0], s[1]) - Vector3.one * 30f);
+            var max = GridKey(Vector3.Max(s[0], s[1]) + Vector3.one * 30f);
+            for (int x = min.x; x <= max.x; x++)
+                for (int z = min.y; z <= max.y; z++)
+                {
+                    var key = new Vector2Int(x, z);
+                    if (!segGrid.TryGetValue(key, out var list)) segGrid[key] = list = new List<int>();
+                    list.Add(i);
+                }
+        }
         Vector3 anchor = GeoConvert.ToWorld(33.59784, 73.05148, city.Network);
         for (int i = 0; i < count; i++)
         {
@@ -94,11 +117,20 @@ public class TrafficAI : MonoBehaviour
 
     bool PlaceNear(Agent ag, Vector3 centre, float minDist, float maxDist)
     {
-        // Reservoir sampling gives nearby segments a fair chance even on a large map.
+        // Reservoir sampling over the spatial grid only: respawns used to
+        // scan all ~16k segments and spike the frame on mobile.
         int chosen = -1, chosenDir = 1, matches = 0;
         float chosenT = 0f;
-        for (int i = 0; i < city.RoadSegments.Count; i++)
+        var centreCell = GridKey(centre);
+        int span = Mathf.CeilToInt(maxDist / GridCell);
+        var seen = seenScratch; seen.Clear();
+        for (int gx = centreCell.x - span; gx <= centreCell.x + span; gx++)
+        for (int gz = centreCell.y - span; gz <= centreCell.y + span; gz++)
         {
+            if (!segGrid.TryGetValue(new Vector2Int(gx, gz), out var cellSegs)) continue;
+            foreach (int i in cellSegs)
+            {
+            if (!seen.Add(i)) continue;
             if (Width(i) < 4f || Length(i) < 8f) continue;
             var s = city.RoadSegments[i];
             Vector3 d = s[1] - s[0];
@@ -115,6 +147,7 @@ public class TrafficAI : MonoBehaviour
                 if (other != ag && (other.rb.position - pos).sqrMagnitude < 64f) { occupied = true; break; }
             if (occupied) continue;
             if (rng.Next(++matches) == 0) { chosen = i; chosenT = t; chosenDir = dir; }
+            }
         }
         if (chosen < 0) return false;
         ag.seg = chosen; ag.t = chosenT; ag.dir = chosenDir;
@@ -233,7 +266,14 @@ public class TrafficAI : MonoBehaviour
     {
         if (city == null || city.RoadSegments.Count == 0) return;
         var player = GameManager.Instance ? GameManager.Instance.Player : null;
-        Vector3 playerPos = player ? player.transform.position : Vector3.zero;
+        // Respawn/stream around the character when on foot.
+        Vector3 playerPos = GameManager.Instance ? GameManager.Instance.FocusPosition : Vector3.zero;
+        AgentCount = Mathf.Min(agents.Count, AgentPositions.Length);
+        for (int i = 0; i < AgentCount; i++)
+        {
+            AgentPositions[i] = agents[i].rb.position;
+            AgentForwards[i] = agents[i].rb.rotation * Vector3.forward;
+        }
         respawnTimer -= Time.fixedDeltaTime;
         if (player && respawnTimer <= 0f)
         {
@@ -267,6 +307,15 @@ public class TrafficAI : MonoBehaviour
                 float ahead = Vector3.Dot(forward, delta);
                 if (ahead > 0f && ahead < 14f && Mathf.Abs(Vector3.Cross(forward, delta).y) < 2f)
                     target = Mathf.Min(target, ahead < 7f ? 0f : 2f);
+            }
+            // Yield to pedestrians on a zebra crossing ahead.
+            for (int i = 0; i < PedestrianSystem.CrossingCount; i++)
+            {
+                Vector3 delta = PedestrianSystem.CrossingPoints[i] - ag.rb.position;
+                float ahead = Vector3.Dot(forward, delta);
+                if (ahead > 2f && ahead < 17f &&
+                    Mathf.Abs(Vector3.Cross(forward, delta).y) < 2.4f)
+                    target = Mathf.Min(target, ahead < 8f ? 0f : 2.5f);
             }
             ag.current = Mathf.MoveTowards(ag.current, target, (target > ag.current ? 2.2f : 5.5f) * Time.fixedDeltaTime);
             Advance(ag, ag.current * Time.fixedDeltaTime);

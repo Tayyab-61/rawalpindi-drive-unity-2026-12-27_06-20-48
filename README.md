@@ -252,3 +252,22 @@ Stage 4 Old Airport/Chaklala — chaaron ho gaye. Har stage ka test
 checklist FIX-NOTES.md mein hai. Sach baat: graphics stylized low-poly
 hain, photorealistic nahi; asal FPS aur Play test Tayyab ke PC/phone par
 hoga (is machine par Unity nahi hai).
+
+## Enter/exit vehicle + modern NPCs (27 Dec 2026)
+- **Gaari se utarna/bethna:** gaari roko, phir **F** ya screen par
+  **EXIT VEHICLE** button dabao. Driver door khulega, character bahir
+  niklega, door band ho jayega. Bike par leg-swing mount/dismount animation
+  hai. Paidal mode mein **WASD / joystick** se chalo, **Shift / RUN** se
+  bhaago. Gaari ke qareeb ja kar **F / ENTER VEHICLE** dabao: character khud
+  door tak chalega, door khulega, beth jayega, door band, phir driving.
+- Paidal hote hue GO ONLINE nahi hoga aur ride pickup/drop-off trigger
+  nahi hoga; ride state mehfooz rahegi. RESET CAR paidal mode mein
+  character ko gaari ke paas wapas le aata hai.
+- **Modern NPCs:** Saddar, Murree Road aur markets ki footpaths par mard/
+  khawateen (shalwar kameez, jeans/shirt, dupatta/hijab variants) chalte
+  nazar ayenge, zebra crossing par ruk kar gap dekh kar road cross karenge.
+  Traffic crossing walay NPCs ke liye slow/stop hogi.
+- **Performance:** NPCs pooled hain, koi per-NPC physics nahi, rendering
+  GPU-instanced hai (shared palette materials), counts quality preset se
+  bandhay hain: Low 20, Medium 36, High 52, Ultra 64. FPS girne par crowd
+  khud kam ho jati hai. Animation procedural hai, Mixamo mocap nahi.

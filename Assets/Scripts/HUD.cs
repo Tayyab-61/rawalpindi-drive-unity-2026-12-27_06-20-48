@@ -8,6 +8,8 @@ public class HUD : MonoBehaviour
     public static HUD Instance;
     Text stats, speedText, message, compass; GameObject offerPanel; Text offerText;
     GameObject steerBtnL, steerBtnR, wheelObj; Text controlLabel;
+    GameObject gasBtn, brakeBtn, handBtn, joystickObj, runBtn;
+    Text enterExitLabel;
     float msgTimer; CanvasGroup areaBanner; Text areaText; float areaTimer;
     public static Canvas MakeCanvas()
     {
@@ -48,9 +50,9 @@ public class HUD : MonoBehaviour
         steerBtnR = HoldButton(root, ">", new Vector2(0,0), new Vector2(340,150), v => MobileControls.Steer = v ? 1 : 0);
         // On-screen steering wheel (default scheme), drag kar ke ghumao
         wheelObj = SteeringWheelUI.Build(root).gameObject;
-        HoldButton(root, "GAS", new Vector2(1,0), new Vector2(-125,300), v => MobileControls.Throttle = v ? 1 : 0);
-        HoldButton(root, "BRAKE", new Vector2(1,0), new Vector2(-125,125), v => MobileControls.Brake = v);
-        HoldButton(root, "HAND\nBRAKE", new Vector2(1,0), new Vector2(-330,125), v => MobileControls.Handbrake = v);
+        gasBtn = HoldButton(root, "GAS", new Vector2(1,0), new Vector2(-125,300), v => MobileControls.Throttle = v ? 1 : 0);
+        brakeBtn = HoldButton(root, "BRAKE", new Vector2(1,0), new Vector2(-125,125), v => MobileControls.Brake = v);
+        handBtn = HoldButton(root, "HAND\nBRAKE", new Vector2(1,0), new Vector2(-330,125), v => MobileControls.Handbrake = v);
         var onlineBtn = MakeButton(root, "GO ONLINE", new Vector2(0,1), new Vector2(205,-145), new Vector2(340,100), new Color(0.05f,0.55f,0.2f,0.9f));
         onlineBtn.onClick.AddListener(() => { var p = GameManager.Instance.Passengers; p.ToggleOnline(); onlineBtn.GetComponentInChildren<Text>().text = p.IsOnline ? "GO OFFLINE" : "GO ONLINE"; });
         var horn = MakeButton(root, "HORN", new Vector2(0,1), new Vector2(115,-270), new Vector2(170,95), new Color(0.2f,0.2f,0.25f,0.8f));
@@ -59,6 +61,14 @@ public class HUD : MonoBehaviour
         // RESET CAR: gaari phans jaye to ek tap par road par seedhi (R key bhi hai)
         var resetBtn = MakeButton(root, "RESET CAR", new Vector2(0,1), new Vector2(330,-270), new Vector2(240,95), new Color(0.75f,0.35f,0.08f,0.92f), 36);
         resetBtn.onClick.AddListener(() => GameManager.Instance?.ResetCar());
+        // ENTER / EXIT vehicle (F key bhi hai). GO ONLINE ke neeche, HORN/RESET
+        // wali row ke baad — kisi button se overlap nahi karta.
+        var enterBtn = MakeButton(root, "EXIT VEHICLE", new Vector2(0,1), new Vector2(205,-388), new Vector2(340,95), new Color(0.45f,0.18f,0.55f,0.92f), 36);
+        enterExitLabel = enterBtn.GetComponentInChildren<Text>();
+        enterBtn.onClick.AddListener(() => GameManager.Instance?.ToggleEnterExit());
+        // On-foot joystick + RUN (sirf paidal mode mein dikhte hain).
+        joystickObj = WalkJoystick.Build(root);
+        runBtn = HoldButton(root, "RUN", new Vector2(1,0), new Vector2(-125,220), v => MobileControls.Run = v);
         var camBtn = MakeButton(root, "CAM", new Vector2(1,1), new Vector2(-125,-82), new Vector2(200,88), new Color(0.15f,0.3f,0.55f,0.85f));
         camBtn.onClick.AddListener(() => GameManager.Instance.CycleCamera());
         // Steering scheme setting: STEERING WHEEL / BUTTONS / TILT (saved)
@@ -72,6 +82,7 @@ public class HUD : MonoBehaviour
             ShowMessage("Steering: " + MobileControls.SchemeName);
         });
         ApplyControlScheme();
+        RefreshMode();
         // Offer panel
         offerPanel = new GameObject("OfferPanel"); offerPanel.transform.SetParent(root, false);
         var img = offerPanel.AddComponent<Image>(); img.color = new Color(0,0,0,0.75f);
@@ -114,6 +125,25 @@ public class HUD : MonoBehaviour
         if (steerBtnR) steerBtnR.SetActive(buttons);
         if (controlLabel) controlLabel.text = MobileControls.SchemeName;
     }
+    // Driving controls vs on-foot controls. Called by PlayerOnFoot on every
+    // mode change; safe before GameManager exists.
+    public void RefreshMode()
+    {
+        bool onFoot = GameManager.Instance && GameManager.Instance.OnFoot;
+        if (enterExitLabel) enterExitLabel.text = onFoot ? "ENTER VEHICLE" : "EXIT VEHICLE";
+        if (joystickObj) joystickObj.SetActive(onFoot);
+        if (runBtn) runBtn.SetActive(onFoot);
+        if (gasBtn) gasBtn.SetActive(!onFoot);
+        if (brakeBtn) brakeBtn.SetActive(!onFoot);
+        if (handBtn) handBtn.SetActive(!onFoot);
+        if (onFoot)
+        {
+            if (wheelObj) wheelObj.SetActive(false);
+            if (steerBtnL) steerBtnL.SetActive(false);
+            if (steerBtnR) steerBtnR.SetActive(false);
+        }
+        else ApplyControlScheme();
+    }
     public void RefreshStats() { if (stats) stats.text = "Rs " + SaveSystem.Cash.ToString("N0") + "   XP " + SaveSystem.XP + "   Rating " + SaveSystem.Rating.ToString("0.0"); }
     public void ShowArea(string name)
     {
@@ -136,7 +166,8 @@ public class HUD : MonoBehaviour
         float kmh = 0; int gear = 1;
         var vc = gm.Player.GetComponent<VehicleController>(); var bc = gm.Player.GetComponent<BikeController>();
         if (vc) { kmh = vc.SpeedKmh; gear = vc.Gear; } if (bc) { kmh = bc.SpeedKmh; gear = bc.Gear; }
-        speedText.text = Mathf.RoundToInt(kmh) + " km/h\nGear " + gear;
+        speedText.text = gm.OnFoot ? "ON FOOT\nF = vehicle"
+            : Mathf.RoundToInt(kmh) + " km/h\nGear " + gear;
         var nav=gm.Navigation;
         string area=nav!=null?nav.Area:"Rawalpindi";
         if(gm.Passengers && gm.Passengers.HasTarget && nav!=null)
@@ -159,3 +190,66 @@ public class HoldRelease : MonoBehaviour
 
 
 
+
+// Bottom-left virtual joystick for on-foot movement. Writes
+// MobileControls.WalkX/WalkY in -1..1; knob follows the thumb.
+public class WalkJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+{
+    RectTransform knob;
+    const float Radius = 95f;
+
+    public static GameObject Build(Transform root)
+    {
+        var go = new GameObject("WalkJoystick", typeof(RectTransform), typeof(Image));
+        go.transform.SetParent(root, false);
+        var rt = (RectTransform)go.transform;
+        rt.anchorMin = rt.anchorMax = new Vector2(0, 0);
+        rt.anchoredPosition = new Vector2(245, 255);
+        rt.sizeDelta = new Vector2(270, 270);
+        var img = go.GetComponent<Image>();
+        img.sprite = UIStyle.Button();
+        img.color = new Color(0, 0, 0, 0.35f);
+        var joy = go.AddComponent<WalkJoystick>();
+        var knobGo = new GameObject("Knob", typeof(RectTransform), typeof(Image));
+        knobGo.transform.SetParent(go.transform, false);
+        joy.knob = (RectTransform)knobGo.transform;
+        joy.knob.anchorMin = joy.knob.anchorMax = new Vector2(0.5f, 0.5f);
+        joy.knob.sizeDelta = new Vector2(110, 110);
+        var knobImg = knobGo.GetComponent<Image>();
+        knobImg.sprite = UIStyle.Button();
+        knobImg.color = new Color(1, 1, 1, 0.55f);
+        knobImg.raycastTarget = false;
+        var label = HUD.MakeText(go.transform, "WALK", 30, new Vector2(0.5f, 0.5f),
+            new Vector2(0, -165), Color.white);
+        label.alignment = TextAnchor.MiddleCenter;
+        go.SetActive(false);
+        return go;
+    }
+
+    void SetFromEvent(PointerEventData e)
+    {
+        var rt = (RectTransform)transform;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                rt, e.position, e.pressEventCamera, out var local)) return;
+        Vector2 v = Vector2.ClampMagnitude(local / Radius, 1f);
+        MobileControls.WalkX = v.x;
+        MobileControls.WalkY = v.y;
+        if (knob) knob.anchoredPosition = v * Radius;
+    }
+
+    public void OnPointerDown(PointerEventData e) => SetFromEvent(e);
+    public void OnDrag(PointerEventData e) => SetFromEvent(e);
+    public void OnPointerUp(PointerEventData e)
+    {
+        MobileControls.WalkX = 0f;
+        MobileControls.WalkY = 0f;
+        if (knob) knob.anchoredPosition = Vector2.zero;
+    }
+    void OnDisable()
+    {
+        MobileControls.WalkX = 0f;
+        MobileControls.WalkY = 0f;
+        MobileControls.Run = false;
+        if (knob) knob.anchoredPosition = Vector2.zero;
+    }
+}

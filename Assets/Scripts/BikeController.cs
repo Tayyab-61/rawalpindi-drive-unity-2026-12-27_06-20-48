@@ -6,6 +6,7 @@ using UnityEngine;
 public class BikeController : MonoBehaviour
 {
     public VehicleProfile Profile; WheelCollider[] wheels; Transform[] visuals; Rigidbody rb;
+    public bool ControlsEnabled = true; // false while player is on foot
     public float SpeedKmh { get; private set; } public int Gear { get; private set; } = 1;
     public float Rpm01 { get; private set; } public float Damage { get; private set; }
     float steerSmooth, throttleSmooth, gearCooldown; Transform bodyVisual; float leanSmooth;
@@ -24,6 +25,14 @@ public class BikeController : MonoBehaviour
     void FixedUpdate()
     {
         if (wheels == null) return;
+        if (!ControlsEnabled)
+        {
+            SpeedKmh = rb.linearVelocity.magnitude * 3.6f;
+            foreach (var wc in wheels) { wc.motorTorque = 0f; wc.brakeTorque = Profile.brakeTorque; }
+            Vector3 upErrParked = Vector3.Cross(transform.up, Vector3.up);
+            rb.AddTorque(upErrParked * rb.mass * 2.6f - rb.angularVelocity * rb.mass * 0.14f);
+            return;
+        }
 float throttleTarget = MobileControls.GetThrottle();
         throttleSmooth = Mathf.MoveTowards(throttleSmooth, throttleTarget,
             (Mathf.Abs(throttleTarget) > Mathf.Abs(throttleSmooth) ? 2.2f : 3.6f) * Time.fixedDeltaTime);

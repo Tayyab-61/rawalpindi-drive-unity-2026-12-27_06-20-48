@@ -19,7 +19,12 @@ public class CameraFollow : MonoBehaviour
 
     void Awake() { Instance = this; cam = GetComponent<Camera>(); }
     bool snapNext = true;
-    public void SetTarget(Transform t) { Target = t; snapNext = true; }
+    public void SetTarget(Transform t) { Target = t; onFootTarget = null; snapNext = true; }
+    Transform onFootTarget; float onFootYaw; bool onFootYawInit;
+    public void SetOnFootTarget(Transform t)
+    {
+        onFootTarget = t; onFootYawInit = false; snapNext = true;
+    }
     public void SnapBehind() { snapNext = true; }
 
     public string CycleMode()
@@ -65,6 +70,7 @@ public class CameraFollow : MonoBehaviour
 
     void LateUpdate()
     {
+        if (onFootTarget) { LateUpdateOnFoot(); return; }
         if (!Target) return;
         var rb = Target.GetComponent<Rigidbody>();
         float speed = rb ? rb.linearVelocity.magnitude : 0f;
@@ -116,6 +122,42 @@ public class CameraFollow : MonoBehaviour
         if (Mode == CameraMode.Chase || Mode == CameraMode.Front) transform.position = LimitCamera(transform.position);
         transform.LookAt(lookAt);
         if (cam) cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, fov, Time.deltaTime * 3f);
+    }
+
+    // Third-person on-foot camera: trails behind the character's heading
+    // with a slow yaw follow so WASD direction stays readable.
+    void LateUpdateOnFoot()
+    {
+        Vector3 fwd = onFootTarget.forward; fwd.y = 0;
+        if (fwd.sqrMagnitude < 0.01f) fwd = Vector3.forward;
+        float targetYaw = Mathf.Atan2(fwd.x, fwd.z) * Mathf.Rad2Deg;
+        if (!onFootYawInit || snapNext) { onFootYaw = targetYaw; onFootYawInit = true; }
+        onFootYaw = Mathf.LerpAngle(onFootYaw, targetYaw, Time.deltaTime * 2.2f);
+        Vector3 back = Quaternion.Euler(0, onFootYaw, 0) * Vector3.back;
+        Vector3 want = onFootTarget.position + back * 5.2f + Vector3.up * 2.3f;
+        // Reuse the vehicle camera collision limiter shape: keep the camera
+        // out of buildings with a short sphere cast from the character.
+        Vector3 from = onFootTarget.position + Vector3.up * 1.6f;
+        Vector3 delta = want - from;
+        float distance = delta.magnitude;
+        if (distance > 0.01f)
+        {
+            int count = Physics.SphereCastNonAlloc(from, 0.18f, delta / distance,
+                cameraHits, distance, ~(1 << RoadLayers.Barrier), QueryTriggerInteraction.Ignore);
+            float limit = distance;
+            for (int i = 0; i < count; i++)
+            {
+                var hit = cameraHits[i];
+                if (!hit.transform || hit.transform == onFootTarget ||
+                    hit.transform.IsChildOf(onFootTarget)) continue;
+                limit = Mathf.Min(limit, Mathf.Max(0.6f, hit.distance - 0.15f));
+            }
+            want = from + delta / distance * limit;
+        }
+        if (snapNext) { transform.position = want; vel = Vector3.zero; snapNext = false; }
+        else transform.position = Vector3.SmoothDamp(transform.position, want, ref vel, 0.14f);
+        transform.LookAt(onFootTarget.position + Vector3.up * 1.45f);
+        if (cam) cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, 60f, Time.deltaTime * 3f);
     }
 }
 
