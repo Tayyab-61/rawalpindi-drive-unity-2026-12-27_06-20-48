@@ -129,7 +129,16 @@ public class NavigationHUD : MonoBehaviour
         else center=new Vector2(player.x,player.z);
         Vector2 span=Scale(expanded);
         for(int i=0;i<pixels.Length;i++) pixels[i]=Background;
-        foreach(var seg in gm.City.RoadSegments) DrawWorld(seg[0],seg[1],span,Road,0);
+        // Faizabad-sized network: skip segments fully outside the map span
+        // so the minimap redraw stays cheap on mobile.
+        foreach(var seg in gm.City.RoadSegments)
+        {
+            if(!expanded &&
+               Mathf.Abs(seg[0].x-center.x)>span.x*.62f && Mathf.Abs(seg[1].x-center.x)>span.x*.62f) continue;
+            if(!expanded &&
+               Mathf.Abs(seg[0].z-center.y)>span.y*.62f && Mathf.Abs(seg[1].z-center.y)>span.y*.62f) continue;
+            DrawWorld(seg[0],seg[1],span,Road,0);
+        }
         var nav=gm.Navigation;
         if(nav!=null && nav.RouteAvailable)
             for(int i=1;i<nav.Route.Count;i++) DrawWorld(nav.Route[i-1],nav.Route[i],span,RouteColor,1);

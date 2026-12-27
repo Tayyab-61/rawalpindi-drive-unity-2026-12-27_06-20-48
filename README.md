@@ -151,3 +151,29 @@ Koi step fail ho to usi screen ka screenshot bhej do.
 - Test checklist FIX-NOTES.md ke aakhir mein hai. Sach baat: graphics abhi
   stylized low-poly hain, photorealistic nahi; Unity Play test Tayyab ke PC
   par hoga.
+
+## Stage 1: Murree Road corridor (27 Dec 2026)
+Kaam stages mein ho raha hai. Stage 1 sirf Murree Road hai, Tayyab test
+kare ga, phir Stage 2 Saddar, Stage 3 Chakri Road, Stage 4 Old Airport.
+- **Map data:** OpenStreetMap (ODbL) se Murree Road Faizabad tak extend ho
+  gayi hai. Roads connected hain: Saddar se Faizabad asal road distance
+  lagbhag 8.5 km, beech mein gap nahi (Tools/check-map.cjs se verify).
+  Side streets corridor ke qareeb rakhi hain taake mobile smooth chale.
+- **Metro Bus:** Murree Road ke saath elevated pillars aur deck, aur asal
+  station boards: Saddar, Marir Chowk, Liaquat Bagh, Committee Chowk,
+  Waris Khan, Chandni Chowk, Rehmanabad, 6th Road, Shamsabad, Faizabad.
+- **Signboards:** area boards (Committee Chowk, Liaquat Bagh, Waris Khan,
+  Chandni Chowk, Rehmanabad, 6th Road, Shamsabad, Faizabad), road name
+  boards, minimap/full map par area names, HUD par current road.
+- **Detail:** Murree Road dono taraf dense commercial buildings (unchaai
+  aur rang mukhtalif), shops, food stalls (generic naam). Military ya
+  sensitive jagahen jaan boojh kar undetailed hain, naam bhi nahi.
+- **Traffic:** main roads par zyada traffic, left lane, junction par turn
+  aur slow, player ke aas paas pooled/streamed.
+- **Streaming:** door ke city cells (720 m se aage) aur signs (380 m se
+  aage) band ho jate hain, qareeb aane par load hote hain. Mobile FPS ke
+  liye hai.
+- **Missing data (invent nahi kiya):** "Pappu ke Pakoray" aur "Rania Mall"
+  ki positions Tayyab mark kare ga, tabhi lagen ge. Chakri Road ka data
+  abhi map mein nahi hai (Stage 3 se pehle chahiye hoga). Agar Tayyab ke
+  paas apna GeoJSON hai to wo bhej de, usi se roads ban jayen gi.

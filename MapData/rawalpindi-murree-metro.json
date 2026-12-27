@@ -1,0 +1,1543 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-27T12:43:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 249699995,
+  "lat": 33.6027369,
+  "lon": 73.0654409,
+  "tags": {
+    "created_by": "Potlatch 0.7b",
+    "highway": "bus_stop",
+    "name": "Moti mehal stop"
+  }
+},
+{
+  "type": "node",
+  "id": 1942265820,
+  "lat": 33.6545319,
+  "lon": 73.0923242,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Dhok Kala Khan Bus Stop",
+    "source": "Physical suvey -- SaafPindi"
+  }
+},
+{
+  "type": "node",
+  "id": 2027815115,
+  "lat": 33.6480239,
+  "lon": 73.0791072,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Double Road Stop"
+  }
+},
+{
+  "type": "node",
+  "id": 2027815167,
+  "lat": 33.6504420,
+  "lon": 73.0803419,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Metro Bus Terminal Shamsabad",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2640862163,
+  "lat": 33.5997881,
+  "lon": 73.0629733,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Metro Bus Terminal Marir Chowk",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2640862165,
+  "lat": 33.5964982,
+  "lon": 73.0648618,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Marir Hassan"
+  }
+},
+{
+  "type": "node",
+  "id": 2694097195,
+  "lat": 33.6173277,
+  "lon": 73.0819386,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Ali Nawaz Chauhan Chowk"
+  }
+},
+{
+  "type": "node",
+  "id": 2694122295,
+  "lat": 33.6234409,
+  "lon": 73.0674617,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Naz Cinema Stop"
+  }
+},
+{
+  "type": "node",
+  "id": 2696210238,
+  "lat": 33.6215529,
+  "lon": 73.0620109,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Banni Chowk"
+  }
+},
+{
+  "type": "node",
+  "id": 4189913594,
+  "lat": 33.6087566,
+  "lon": 73.0820117,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "PAF Chowk Rawalpindi "
+  }
+},
+{
+  "type": "node",
+  "id": 4273484291,
+  "lat": 33.6138511,
+  "lon": 73.0650786,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Metro Bus Terminal Committee Chowk",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4273586191,
+  "lat": 33.5935034,
+  "lon": 73.0558331,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Metro Bus Terminal - Saddar",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4594516602,
+  "lat": 33.5953896,
+  "lon": 73.0510238,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "GPO stop",
+    "name:en": "GPO stop"
+  }
+},
+{
+  "type": "node",
+  "id": 4691693389,
+  "lat": 33.6606291,
+  "lon": 73.0642842,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Local Bus stop",
+    "name:en": "Metro bus stop",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4700591160,
+  "lat": 33.5928385,
+  "lon": 73.0652519,
+  "tags": {
+    "addr:city": "راولپنڈی",
+    "addr:city:en": "Rawalpindi",
+    "addr:city:fr": "Rawalpindi",
+    "addr:city:pa": "ਰਾਵਲਪਿੰਡੀ",
+    "addr:city:pnb": "راولپنڈی",
+    "addr:city:ur": "راولپنڈی",
+    "addr:street": "Rashid Minhas Road",
+    "highway": "bus_stop",
+    "name": "Punjab House Bus Stop"
+  }
+},
+{
+  "type": "node",
+  "id": 4774740068,
+  "lat": 33.6360881,
+  "lon": 73.0748894,
+  "tags": {
+    "addr:street": "Murree Road",
+    "highway": "bus_stop",
+    "internet_access": "wlan",
+    "name": "Metro Bus Terminal Rehmanabad",
+    "opening_hours": "Mo-Su 06:00-22:30",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4774740070,
+  "lat": 33.6436076,
+  "lon": 73.0778945,
+  "tags": {
+    "addr:street": "Murree Road",
+    "highway": "bus_stop",
+    "internet_access": "wlan",
+    "name": "Metro Bus Terminal Sixth Road",
+    "opening_hours": "Mo-Su 06:00-22:30",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4774773822,
+  "lat": 33.6691603,
+  "lon": 73.0592777,
+  "tags": {
+    "highway": "bus_stop",
+    "internet_access": "wlan",
+    "name": "Metro Bus Terminal Khyban-e-Johar",
+    "name:en": "Metro station khyban-e-johar",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4774773827,
+  "lat": 33.6628538,
+  "lon": 73.0836396,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Chakwal Adda",
+    "name:en": "Chakwal Adda"
+  }
+},
+{
+  "type": "node",
+  "id": 4774776645,
+  "lat": 33.6564998,
+  "lon": 73.0719780,
+  "tags": {
+    "highway": "bus_stop",
+    "internet_access": "wlan",
+    "name": "Metro Bus Terminal IJP",
+    "name:en": "Metro Bus Terminal IJP",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4774848621,
+  "lat": 33.6627093,
+  "lon": 73.0834901,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Fasal Movers",
+    "name:en": "Fasal Movers"
+  }
+},
+{
+  "type": "node",
+  "id": 4945457425,
+  "lat": 33.6060748,
+  "lon": 73.0658159,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Metro Bus Terminal Liaquat Bagh",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4945486122,
+  "lat": 33.6322013,
+  "lon": 73.0855878,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Sadiqabad Chowk",
+    "name:en": "Sadiqabad Chowk"
+  }
+},
+{
+  "type": "node",
+  "id": 4945486123,
+  "lat": 33.6340999,
+  "lon": 73.0762307,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Sadiqabad Morr",
+    "name:en": "Sadiqabad Morr"
+  }
+},
+{
+  "type": "node",
+  "id": 4945486124,
+  "lat": 33.6264500,
+  "lon": 73.0753607,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Rawal Chowk",
+    "name:en": "Rawal Chowk"
+  }
+},
+{
+  "type": "node",
+  "id": 4996274621,
+  "lat": 33.6299770,
+  "lon": 73.0719525,
+  "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Metro Bus Terminal Chandni Chowk",
+    "name:en": "Chandni Chowk Metro Bus Stop",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5220461796,
+  "lat": 33.6564715,
+  "lon": 73.0720922,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "IJP Station",
+    "public_transport": "platform",
+    "ref": "14"
+  }
+},
+{
+  "type": "node",
+  "id": 5220474951,
+  "lat": 33.6138643,
+  "lon": 73.0650370,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Committee Chowk Station",
+    "public_transport": "platform",
+    "ref": "21"
+  }
+},
+{
+  "type": "node",
+  "id": 5325452224,
+  "lat": 33.6609635,
+  "lon": 73.0654448,
+  "tags": {
+    "bus": "yes",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "internet_access": "wlan",
+    "name": "Metro Bus Station Photohar",
+    "operator": "PMTA",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5495540722,
+  "lat": 33.6415337,
+  "lon": 73.0433949,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "cda stop"
+  }
+},
+{
+  "type": "node",
+  "id": 5495541421,
+  "lat": 33.6449245,
+  "lon": 73.0494299,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "khalid hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 5901488707,
+  "lat": 33.6208226,
+  "lon": 73.0660818,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Waris Khan Station",
+    "public_transport": "platform",
+    "ref": "20"
+  }
+},
+{
+  "type": "node",
+  "id": 6557146364,
+  "lat": 33.6613580,
+  "lon": 73.0828401,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Faizabad Station",
+    "public_transport": "platform",
+    "ref": "15"
+  }
+},
+{
+  "type": "node",
+  "id": 6741831186,
+  "lat": 33.6646357,
+  "lon": 73.0870702,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Faizabad - فیض آباد"
+  }
+},
+{
+  "type": "node",
+  "id": 9160047641,
+  "lat": 33.5941608,
+  "lon": 73.0565077,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Saddar Station",
+    "public_transport": "platform",
+    "ref": "24"
+  }
+},
+{
+  "type": "node",
+  "id": 9160047657,
+  "lat": 33.5940868,
+  "lon": 73.0565859,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Saddar Station",
+    "public_transport": "platform",
+    "ref": "24"
+  }
+},
+{
+  "type": "node",
+  "id": 9160047665,
+  "lat": 33.5997236,
+  "lon": 73.0627955,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Marrir Station",
+    "public_transport": "platform",
+    "ref": "23"
+  }
+},
+{
+  "type": "node",
+  "id": 9160047697,
+  "lat": 33.6138649,
+  "lon": 73.0651669,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Committee Chowk Station",
+    "public_transport": "platform",
+    "ref": "21"
+  }
+},
+{
+  "type": "node",
+  "id": 9160047703,
+  "lat": 33.6207896,
+  "lon": 73.0662045,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Waris Khan Station",
+    "public_transport": "platform",
+    "ref": "20"
+  }
+},
+{
+  "type": "node",
+  "id": 9160141492,
+  "lat": 33.6298541,
+  "lon": 73.0719634,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Chandani Chowk Station",
+    "public_transport": "platform",
+    "ref": "19"
+  }
+},
+{
+  "type": "node",
+  "id": 9160141496,
+  "lat": 33.6298998,
+  "lon": 73.0718689,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Chandani Chowk Station",
+    "public_transport": "platform",
+    "ref": "19"
+  }
+},
+{
+  "type": "node",
+  "id": 9160141497,
+  "lat": 33.6208016,
+  "lon": 73.0661304,
+  "tags": {
+    "bench": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Metro Bus Terminal Waris Khan",
+    "name:en": "Chandni Chowk Metro Bus Stop",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9160141507,
+  "lat": 33.6364306,
+  "lon": 73.0750898,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Rehmanabad Station",
+    "public_transport": "platform",
+    "ref": "18"
+  }
+},
+{
+  "type": "node",
+  "id": 9160141512,
+  "lat": 33.6435746,
+  "lon": 73.0778057,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "6th Road Station",
+    "public_transport": "platform",
+    "ref": "17"
+  }
+},
+{
+  "type": "node",
+  "id": 9160142117,
+  "lat": 33.6435347,
+  "lon": 73.0779311,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "6th Road Station",
+    "public_transport": "platform",
+    "ref": "17"
+  }
+},
+{
+  "type": "node",
+  "id": 9160142121,
+  "lat": 33.6506349,
+  "lon": 73.0803569,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Shamsabad Station",
+    "public_transport": "platform",
+    "ref": "16"
+  }
+},
+{
+  "type": "node",
+  "id": 9160142144,
+  "lat": 33.6614417,
+  "lon": 73.0828598,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Faizabad Station",
+    "public_transport": "platform",
+    "ref": "15"
+  }
+},
+{
+  "type": "node",
+  "id": 9160142162,
+  "lat": 33.6565484,
+  "lon": 73.0720094,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "IJP Station",
+    "public_transport": "platform",
+    "ref": "14"
+  }
+},
+{
+  "type": "node",
+  "id": 9160142166,
+  "lat": 33.6613382,
+  "lon": 73.0829465,
+  "tags": {
+    "highway": "bus_stop",
+    "internet_access": "wlan",
+    "name": "Metro Bus Terminal Faizabad",
+    "name:en": "Metro Bus Terminal IJP",
+    "name:ur": "فیض آباد میٹرواسٹیشن",
+    "public_transport": "platform",
+    "trolleybus": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9160142177,
+  "lat": 33.6607922,
+  "lon": 73.0656739,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Pothohar Station",
+    "public_transport": "platform",
+    "ref": "13"
+  }
+},
+{
+  "type": "node",
+  "id": 9160142184,
+  "lat": 33.6690589,
+  "lon": 73.0592968,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Khayaban-i-Johar Station",
+    "public_transport": "platform",
+    "ref": "12"
+  }
+},
+{
+  "type": "node",
+  "id": 9160142190,
+  "lat": 33.6691136,
+  "lon": 73.0594075,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Khayaban-i-Johar Station",
+    "public_transport": "platform",
+    "ref": "12"
+  }
+},
+{
+  "type": "node",
+  "id": 10206989917,
+  "lat": 33.6622841,
+  "lon": 73.0838516,
+  "tags": {
+    "highway": "bus_stop",
+    "name": "Faizabad Adda (Mansehra terminal)"
+  }
+},
+{
+  "type": "node",
+  "id": 10827084436,
+  "lat": 33.5996623,
+  "lon": 73.0628867,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Marrir Station",
+    "public_transport": "platform",
+    "ref": "23"
+  }
+},
+{
+  "type": "node",
+  "id": 10827084437,
+  "lat": 33.6059410,
+  "lon": 73.0657741,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Liaqat Bagh Station",
+    "public_transport": "platform",
+    "ref": "22"
+  }
+},
+{
+  "type": "node",
+  "id": 10827084438,
+  "lat": 33.6059588,
+  "lon": 73.0659109,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Liaqat Bagh Station",
+    "public_transport": "platform",
+    "ref": "22"
+  }
+},
+{
+  "type": "node",
+  "id": 10827084439,
+  "lat": 33.6364508,
+  "lon": 73.0749822,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Rehmanabad Station",
+    "public_transport": "platform",
+    "ref": "18"
+  }
+},
+{
+  "type": "node",
+  "id": 10827084440,
+  "lat": 33.6506256,
+  "lon": 73.0804834,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Shamsabad Station",
+    "public_transport": "platform",
+    "ref": "16"
+  }
+},
+{
+  "type": "node",
+  "id": 10827084442,
+  "lat": 33.6607416,
+  "lon": 73.0655676,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Pothohar Station",
+    "public_transport": "platform",
+    "ref": "13"
+  }
+},
+{
+  "type": "node",
+  "id": 12361952079,
+  "lat": 33.6591415,
+  "lon": 73.0914686,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Faizabad Bus Stop",
+    "network": "Blue Line",
+    "operator": "CDA",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "way",
+  "id": 698210905,
+  "center": {
+    "lat": 33.6560468,
+    "lon": 73.0825198
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 707559510,
+  "center": {
+    "lat": 33.6648644,
+    "lon": 73.0624597
+  },
+  "tags": {
+    "access": "no",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 707559515,
+  "center": {
+    "lat": 33.6596318,
+    "lon": 73.0779919
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "1",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991420396,
+  "center": {
+    "lat": 33.5936496,
+    "lon": 73.0559194
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "1",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991420397,
+  "center": {
+    "lat": 33.5937989,
+    "lon": 73.0560478
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991420398,
+  "center": {
+    "lat": 33.5966956,
+    "lon": 73.0594669
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991420399,
+  "center": {
+    "lat": 33.5995809,
+    "lon": 73.0627191
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991420400,
+  "center": {
+    "lat": 33.5995809,
+    "lon": 73.0627191
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991420413,
+  "center": {
+    "lat": 33.6025932,
+    "lon": 73.0647514
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991420414,
+  "center": {
+    "lat": 33.6059109,
+    "lon": 73.0658092
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991420415,
+  "center": {
+    "lat": 33.6059109,
+    "lon": 73.0658508
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991420416,
+  "center": {
+    "lat": 33.6098138,
+    "lon": 73.0654181
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991420417,
+  "center": {
+    "lat": 33.6137989,
+    "lon": 73.0651062
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991420418,
+  "center": {
+    "lat": 33.6137989,
+    "lon": 73.0651478
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991420419,
+  "center": {
+    "lat": 33.6173332,
+    "lon": 73.0655543
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991420420,
+  "center": {
+    "lat": 33.6207037,
+    "lon": 73.0661889
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991420421,
+  "center": {
+    "lat": 33.6207037,
+    "lon": 73.0662064
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423804,
+  "center": {
+    "lat": 33.6253027,
+    "lon": 73.0688814
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991423805,
+  "center": {
+    "lat": 33.6299114,
+    "lon": 73.0719068
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423806,
+  "center": {
+    "lat": 33.6299114,
+    "lon": 73.0719068
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423807,
+  "center": {
+    "lat": 33.6331738,
+    "lon": 73.0735811
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991423808,
+  "center": {
+    "lat": 33.6364046,
+    "lon": 73.0749951
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423809,
+  "center": {
+    "lat": 33.6364046,
+    "lon": 73.0749951
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423810,
+  "center": {
+    "lat": 33.6400066,
+    "lon": 73.0764383
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991423811,
+  "center": {
+    "lat": 33.6436279,
+    "lon": 73.0778773
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423812,
+  "center": {
+    "lat": 33.6436279,
+    "lon": 73.0778773
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423813,
+  "center": {
+    "lat": 33.6471519,
+    "lon": 73.0791423
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991423814,
+  "center": {
+    "lat": 33.6506971,
+    "lon": 73.0804384
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "ele": "10",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423815,
+  "center": {
+    "lat": 33.6506971,
+    "lon": 73.0804384
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "2",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423816,
+  "center": {
+    "lat": 33.6609388,
+    "lon": 73.0826193
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "1",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423817,
+  "center": {
+    "lat": 33.6609928,
+    "lon": 73.0826227
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "1",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423818,
+  "center": {
+    "lat": 33.6567095,
+    "lon": 73.0691339
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "1",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991423819,
+  "center": {
+    "lat": 33.6569025,
+    "lon": 73.0726365
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "layer": "1",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423820,
+  "center": {
+    "lat": 33.6569183,
+    "lon": 73.0726365
+  },
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "bus": "designated",
+    "highway": "busway",
+    "layer": "1",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423821,
+  "center": {
+    "lat": 33.6607465,
+    "lon": 73.0655354
+  },
+  "tags": {
+    "access": "no",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423822,
+  "center": {
+    "lat": 33.6584192,
+    "lon": 73.0673057
+  },
+  "tags": {
+    "access": "no",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک"
+  }
+},
+{
+  "type": "way",
+  "id": 991423823,
+  "center": {
+    "lat": 33.6607465,
+    "lon": 73.0655354
+  },
+  "tags": {
+    "access": "no",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423825,
+  "center": {
+    "lat": 33.6689365,
+    "lon": 73.0594140
+  },
+  "tags": {
+    "access": "no",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 991423826,
+  "center": {
+    "lat": 33.6689365,
+    "lon": 73.0594140
+  },
+  "tags": {
+    "access": "no",
+    "bus": "designated",
+    "electrified": "no",
+    "highway": "busway",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1042018206,
+  "center": {
+    "lat": 33.5929677,
+    "lon": 73.0549366
+  },
+  "tags": {
+    "access": "no",
+    "bus": "designated",
+    "highway": "busway",
+    "name": "میٹرو بس ٹریک",
+    "name:en": "Metro Bus Track",
+    "name:ur": "میٹرو بس ٹریک",
+    "oneway": "yes",
+    "tunnel": "building_passage"
+  }
+}
+
+  ]
+}

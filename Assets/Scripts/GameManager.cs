@@ -34,6 +34,10 @@ public class GameManager : MonoBehaviour
         // Virtual road-edge barriers: player sirf road par chale ga.
         var barriers = gameObject.AddComponent<RoadBarrierSystem>(); barriers.Init(city);
         DistanceBoards.Build(city.transform, city, Navigation.Planner);
+        // Stage 1: Murree Road corridor (metro, stations, boards, stalls).
+        MurreeCorridor.Build(city.transform, city);
+        // Distant city cells/signs stream in only near the player (mobile).
+        gameObject.AddComponent<CityStreaming>().Init(city.transform);
         var traffic = gameObject.AddComponent<TrafficAI>(); traffic.Init(city, 42);
         gameObject.AddComponent<TrafficInstanceRenderer>().Init(traffic,cam,cam.GetComponent<CinematicRenderer>());
     }

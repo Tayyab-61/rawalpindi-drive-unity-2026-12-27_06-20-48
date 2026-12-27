@@ -149,6 +149,9 @@ public class TrafficAI : MonoBehaviour
             var seg = city.RoadSegments[i];
             float len = Vector3.Distance(seg[0], seg[1]);
             if (len < 18f) continue;
+            // Stage 1: bias traffic onto main roads (Murree Road corridor)
+            // so the corridor feels alive; side streets still get some.
+            if (SegWidth(i) < 11f && rng.NextDouble() < .65) continue;
             Vector3 mid = (seg[0] + seg[1]) * 0.5f;
             float d = Vector3.Distance(centre, mid);
             if (d >= minDist && d <= maxDist) { best = i; break; }

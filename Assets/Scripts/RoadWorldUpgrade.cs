@@ -295,9 +295,13 @@ public static class DistanceBoards
 
         var lines = new List<string> { areas[0].name.ToUpperInvariant() };
         var path = new List<Vector3>();
+        // Board space is limited: main destinations only, Faizabad included.
+        string[] boardAreas = { "Raja Bazaar", "Rawalpindi Railway Station",
+            "Liaquat Bagh", "Committee Chowk", "6th Road", "Faizabad" };
         foreach (var area in areas)
         {
             if (area == areas[0]) continue;
+            if (System.Array.IndexOf(boardAreas, area.name) < 0) continue;
             Vector3 target = GeoConvert.ToWorld(area.lat, area.lng, city.Network);
             string distText;
             if (planner.Route(centre, target, path) && path.Count > 1)

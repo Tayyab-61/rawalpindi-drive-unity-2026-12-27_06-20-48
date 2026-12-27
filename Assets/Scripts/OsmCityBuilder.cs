@@ -270,7 +270,7 @@ public static class OsmCityBuilder
             var s=segments[i]; Vector3 dir=(s.b-s.a).normalized, side=new Vector3(dir.z,0,-dir.x);
             float len=Vector3.Distance(s.a,s.b);
             Vector3 middle=(s.a+s.b)*.5f;
-            if(s.width>=8 && len>25 && middle.sqrMagnitude<2200f*2200f && signCount<240)
+            if(s.width>=8 && len>25 && middle.sqrMagnitude<5200f*5200f && signCount<380)
             {
                 Vector3 p=middle+side*(s.width*.5f+2.3f);
                 var cell=Cell(p,140);
@@ -355,7 +355,10 @@ public static class OsmCityBuilder
             // AC unit, rooftop water tank. Sab batched meshes, detail par
             // collider nahi (building body par hai).
             float anchorDist=Vector3.Distance(middle,anchor);
-            bool dense=anchorDist<1900f;
+            // Stage 1: Murree Road corridor gets dense commercial frontage
+            // all the way to Faizabad, not only near Saddar.
+            bool murree=s.name=="Murree Road";
+            bool dense=anchorDist<1900f || murree;
             if(s.width<(dense?8:11)) continue;
             float step=dense?16.5f:34f;
             for(float t=step*.5f;t<len-4;t+=step)
@@ -373,8 +376,8 @@ public static class OsmCityBuilder
                     if(overlap) continue;
                     if(!occupied.TryGetValue(cell,out var placed)) occupied[cell]=placed=new List<Vector3>();
                     placed.Add(p);
-                    float h=(anchorDist<800f?9f:dense?7f:6f)
-                        +(float)rng.NextDouble()*(anchorDist<800f?15f:dense?12f:10f)
+                    float h=(anchorDist<800f?9f:murree?11f:dense?7f:6f)
+                        +(float)rng.NextDouble()*(anchorDist<800f?15f:murree?17f:dense?12f:10f)
                         +(s.width>=15?4f:0f);
                     double tone=rng.NextDouble();
                     var wallBatch=tone<.45?Get(walls,p):tone<.75?Get(wallsCream,p):Get(wallsBrick,p);
@@ -410,7 +413,7 @@ public static class OsmCityBuilder
                             Get(metal,front).OrientedBox(
                                 front-side*sign*.3f+Vector3.up*(4.5f+(float)rng.NextDouble()*(h-5.5f)),
                                 dir,new Vector3(.5f,.6f,.8f)); // AC unit
-                        if(dense && shopSignCount<70 && rng.NextDouble()<.16)
+                        if(dense && shopSignCount<130 && rng.NextDouble()<.16)
                         {
                             var signGo=new GameObject("ShopSign");
                             signGo.transform.SetParent(root,false);

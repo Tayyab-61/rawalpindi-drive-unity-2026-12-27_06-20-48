@@ -225,3 +225,40 @@ ke sab se pehle red error ki photo bhej do.
 9. GO ONLINE ride lo, GPS route aur distance follow karo, ride complete karo.
 10. RESET CAR button aur R key dono try karo.
 11. Ek car (Mehran/Alto) se steps 3-8 dobara check karo.
+
+## Stage 1: Murree Road corridor (27 Dec 2026)
+- Tayyab ki latest changes pull ki gayin (real VW Golf car, cinematic
+  graphics, wet reflection, physics) aur preserve ki gayin.
+- OSM data Faizabad tak extend: 806 ways, 8,702 segments, Saddar se
+  Faizabad directed route check-map.cjs mein true, lagbhag 8.5 km.
+  Minor streets corridor se 650 m ke andar rakhi gayin (mobile perf).
+- Naya MurreeCorridor.cs: metro pillars/deck (batched), 10 real station
+  boards/platforms, 8 area boards, food stalls (generic naam, capped
+  signs). CityStreaming: cells 720 m, signs 380 m, hysteresis ke saath.
+- Murree frontage dense + unchi commercial buildings Faizabad tak.
+  Minimap far segments skip karta hai. Traffic main roads par biased.
+- Distance board ab main destinations + Faizabad dikhata hai.
+- Checks: C# brace balance theek, duplicate types nahi, check-map pass.
+  Unity yahan nahi, Play test Tayyab ke PC par hoga.
+
+### Stage 1 test checklist (isi order mein)
+1. GitHub se Pull karo, Unity 6000.7.1f1 mein project kholo, Console mein
+   red error na ho.
+2. Play dabao, Saddar spawn, pink kuch na ho, real car/graphics waisi hi.
+3. Murree Road par Committee Chowk se Faizabad tak drive karo: road beech
+   mein khatam ya gap nahi hona chahiye.
+4. Metro pillars, deck aur station boards dekho: Liaquat Bagh, Committee
+   Chowk, Waris Khan, Chandni Chowk, Rehmanabad, 6th Road, Shamsabad,
+   Faizabad naam parho.
+5. Area boards aur road name boards parho, HUD par current road check karo.
+6. Junction par Murree Road se side road mein turn karo aur wapas aao:
+   barrier turn nahi rokni chahiye, footpath par gaari nahi jani chahiye.
+7. Traffic dekho: Murree Road par zyada gaariyan, left lane, junction par
+   turn/slow.
+8. OPEN MAP dabao: Faizabad, Shamsabad, 6th Road, Satellite Town names
+   nazar aayen. Minimap smooth chale.
+9. Food stalls aur shops dono taraf dekho, buildings ki unchaai mukhtalif.
+10. RESET CAR aur GO ONLINE ride Faizabad ki taraf try karo, GPS route
+    Murree Road follow kare.
+Koi step fail ho to screenshot bhej do, Stage 2 tabhi shuru hoga jab tum
+kaho ge.
