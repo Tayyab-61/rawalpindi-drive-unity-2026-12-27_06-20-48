@@ -262,3 +262,84 @@ ke sab se pehle red error ki photo bhej do.
     Murree Road follow kare.
 Koi step fail ho to screenshot bhej do, Stage 2 tabhi shuru hoga jab tum
 kaho ge.
+
+## Stage 2: Saddar detail (27 Dec 2026)
+Tayyab ne approve kiya: OSM se extract karo, koi bhi source use kar sakte
+ho, roads aur side buildings asal Rawalpindi jaisi hon. Stage 1 ki latest
+changes (real VW Golf car, CinematicRenderer, GraphicsControls, wet roads,
+physics) pull kar ke preserve ki gayin, un ko haath nahi lagaya.
+
+### Kya bana
+1. **Mall Road fix:** OSM mein is ka `name` Urdu mein aur `name:en` "Mall
+   Road" hai; purani import ne ye road miss kar di thi. Ab Mall Road (11
+   ways, dual carriageway, lanes-aware width), Bank Road, Haider Road,
+   Kashmir Road, Adamjee Road/Street, City Saddar Road asal geometry par.
+   Saddar extract se 172 roads (+997 segments) add huin, 10 disconnected
+   island roads drop huin. Kul: 968 roads, 9,663 segments.
+2. **Bazaar frontage profile:** Saddar main roads par har 13.5 m continuous
+   shopfront, unchaai 8-22 m mukhtalif, shutter/sign board/awning/AC/
+   khirkiyan, footpaths (pehle se), parked cars/rickshaws (batched, bina
+   collider taake gaari phanse na), food stalls generic naam ke saath.
+3. **Asal POI sign boards (90):** OSM named POIs asal position par, road
+   edge par board road ki taraf munh kar ke. Malls/markets, hotels, food,
+   banks, shops, landmarks. Sensitive naam (military/garrison/AFIC waghera)
+   merge script filter kar deti hai, wo sign nahi hote.
+4. **Building footprints (223 naye):** asal OSM outlines, unchaai
+   `building:levels`/`height` se jahan mapped hai, warna type ke hisab se.
+   Commercial/house/civic rang alag batches mein.
+5. **Area boards + minimap/GPS naam:** Kamran Chowk, Lalkurti, Gawalmandi,
+   Mohanpura. Street sign boards ab priority roads par poori map mein
+   lagte hain (cap 620, streaming 380 m), taake Chakri/Airport par bhi
+   naam parhay jayen.
+6. **Naya code:** `DistrictDetail.cs` (POI signs, area boards, parked
+   vehicles, stalls — sab 200 m batched cells, CityStreaming ke andar),
+   `Tools/merge-osm-stage.py` (reproducible merge, trimmed extract
+   `MapData/rawalpindi-stage2-osm.json`), check-map ab directed routes
+   Saddar<->Faizabad/Chakri/Old Airport distances ke saath check karta hai
+   (Chakri/Old Airport checks Stage 3/4 ke baad pass honge).
+
+### Rania Mall — verifiable, lagaya gaya
+- OSM way 788652975: building footprint, `name=Rania Mall`, `shop=mall`,
+  `building:levels=7`, centre 33.59556, 73.05345. Game mein footprint
+  (21.7 m uncha) + "RANIA MALL" sign board usi position par hai.
+- Web tasdeeq: Plot 63, Bank Road, Saddar, Rawalpindi —
+  https://propertydealer.pk/blog/rania-mall-rawalpindi aur coordinates
+  33.595367, 73.053374 https://big-map.net/place/map/300873 (OSM centre se
+  ~15 m ke andar, same jagah).
+
+### "Pappu ke Pakoray" — verifiable position nahi mili, nahi lagaya
+- OSM Saddar/Chakri/Airport extracts mein "Pappu"/"pakora" naam ka koi POI
+  nahi. Web search (English + Urdu) mein bhi is stall ka koi address ya
+  coordinates nahi mile; jo mila wo alag cheezen hain (Pappu Lemon Soda
+  Murree Road, Pappu Mehndi Parlour Saddar, Pappu Tikka). Position invent
+  nahi ki. Tayyab exact jagah (road + qareebi mashhoor jagah, ya map pin)
+  bata de to aglay stage mein usi jagah "PAPPU KE PAKORAY" stall lag jayega.
+  Tab tak generic "Pakora Stall" stalls Saddar mein hain.
+
+### Checks
+C# brace/paren balance theek, duplicate type names nahi (nested Batch
+classes alag hain), sirf Built-in shaders (MatHelper se), check-map:
+Saddar ke saaray areas reachable, Mall/Bank/Haider/Kashmir/Adamjee roads
+present, Rania Mall POI + footprint present, sensitive POI naam nahi.
+Unity is machine par nahi, Play test Tayyab ke PC par hoga. Graphics
+stylized low-poly hain, photorealistic nahi. FPS phone par test hoga.
+
+### Stage 2 test checklist (isi order mein)
+1. GitHub se Pull karo, Unity 6000.7.1f1 mein project kholo, Console mein
+   red error na ho.
+2. Play dabao, Saddar spawn, pink kuch na ho, real car/graphics waisi hi.
+3. Mall Road par drive karo: road naam ka board "Mall Road" parho, HUD par
+   bhi Mall Road aye.
+4. Bank Road par Rania Mall dhoondo: unchi building aur "RANIA MALL" board
+   nazar aye. Gakhar Plaza / Computer Market ke boards bhi check karo.
+5. Haider Road, Kashmir Road, Adamjee Road par jao: dono taraf dukaanen,
+   sign boards, parked cars/rickshaws, food stalls nazar ayen.
+6. Junction par turn karo: barrier turn na rokay, footpath par gaari na jaye.
+7. Kamran Chowk area board parho, OPEN MAP par Kamran Chowk/Lalkurti/
+   Gawalmandi naam dekho.
+8. Traffic dekho: Saddar mein gaariyan/rickshaws left lane mein, junction
+   par slow/turn.
+9. RESET CAR aur GO ONLINE ride try karo, GPS route Saddar ki roads follow
+   kare.
+10. Pappu ke Pakoray ki exact jagah yaad aye to bata do, warna generic
+    Pakora Stall par guzara karo.

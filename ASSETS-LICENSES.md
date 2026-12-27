@@ -7,9 +7,9 @@
 | `Assets/Resources/Textures/concrete_pavement.jpg` | Locally generated procedural | Project ki apni asset | Nahi chahiye |
 | `Assets/Resources/Textures/building_facade.jpg` | Locally generated procedural | Project ki apni asset | Nahi chahiye |
 | `Assets/Resources/Textures/shop_shutter.jpg` | Locally generated procedural | Project ki apni asset | Nahi chahiye |
-| Road layout `rawalpindi_roads.json` | Approximate real Rawalpindi waypoints; exact geometry ke liye OpenStreetMap | ODbL (OSM data) | Credits mein: "Map data © OpenStreetMap contributors" |
+| Map data `Assets/Resources/rawalpindi_osm.json` + `MapData/rawalpindi-*.json` extracts | OpenStreetMap (Overpass API extracts: roads, building footprints, POI names/positions, place names) | ODbL | Game credits + map screen: "Map data © OpenStreetMap contributors" |
 | Saaray 3D models (vehicles, buildings, rickshaw, props) | Code se procedural (VehicleFactory.cs, SaddarSlice.cs) | Project ka apna code | Nahi chahiye |
-| Shop names | Fictional naam, koi real brand/logo nahi | — | — |
+| Shop names | Kuch fictional naam; asal jagah ke naam (Rania Mall, Gakhar Plaza waghera) OpenStreetMap POI data se, koi real logo nahi | ODbL (naam/position) | Upar wali OSM attribution |
 
 ## Kyun downloaded textures nahi lagayi gayin
 ambientCG aur Poly Haven dono CC0 hain (commercial use allowed, attribution

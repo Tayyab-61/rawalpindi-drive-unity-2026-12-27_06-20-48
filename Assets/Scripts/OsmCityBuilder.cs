@@ -170,6 +170,9 @@ public static class OsmCityBuilder
         var roofs=new Dictionary<Vector2Int,Batch>();
         var walks=new Dictionary<Vector2Int,Batch>();
         var mapped=new Dictionary<Vector2Int,Batch>();
+        var mappedCommercial=new Dictionary<Vector2Int,Batch>();
+        var mappedHouse=new Dictionary<Vector2Int,Batch>();
+        var mappedCivic=new Dictionary<Vector2Int,Batch>();
         var trunks=new Dictionary<Vector2Int,Batch>();
         var leaves=new Dictionary<Vector2Int,Batch>();
         var metal=new Dictionary<Vector2Int,Batch>();
@@ -253,7 +256,13 @@ public static class OsmCityBuilder
                     points.Add(p); centre+=p;
                 }
                 centre/=points.Count;
-                Get(mapped,centre).Footprint(points,building.height);
+                // Real OSM footprint; colour family from the mapped building
+                // type (commercial / house / school-hospital-worship / generic).
+                var mappedBatch=building.kind=="commercial"?Get(mappedCommercial,centre)
+                    :building.kind=="house"?Get(mappedHouse,centre)
+                    :(building.kind=="school"||building.kind=="hospital"||building.kind=="worship")
+                        ?Get(mappedCivic,centre):Get(mapped,centre);
+                mappedBatch.Footprint(points,building.height);
                 var cell=Cell(centre,20);
                 if(!occupied.TryGetValue(cell,out var list)) occupied[cell]=list=new List<Vector3>();
                 list.Add(centre);
@@ -261,6 +270,35 @@ public static class OsmCityBuilder
         Vector3 anchor=network.areas!=null && network.areas.Length>0
             ? GeoConvert.ToWorld(network.areas[0].lat,network.areas[0].lng,network)
             : Vector3.zero;
+        // Street name boards: named district/corridor roads first (anywhere
+        // on the map, incl. Chakri Road and Old Airport), then other named
+        // roads near the centre. Caps keep TextMesh draw calls bounded;
+        // CityStreaming only shows signs within 380 m of the player.
+        string[] priorityRoads={"Mall Road","Bank Road","Haider Road (Lawrence Road)",
+            "Kashmir Road (Dalhousie Road)","Kashmir Road","Adamjee Road (Mackeson Road)",
+            "Adamjee Street","City Saddar Road","Murree Road","Chakri Road","Dhamial Road",
+            "Old Airport Rd","Old Airport Road","New Chaklala Rd","Chaklala Ave"};
+        for(int pass=0;pass<2;pass++)
+            for(int i=0;i<segments.Count;i++)
+            {
+                var s=segments[i];
+                if(s.name=="Unnamed road" || s.width<8) continue;
+                bool priority=System.Array.IndexOf(priorityRoads,s.name)>=0;
+                if(pass==0 && !priority) continue;
+                if(pass==1 && priority) continue;
+                if(signCount>=(priority?300:620)) continue;
+                Vector3 dir=(s.b-s.a).normalized, side=new Vector3(dir.z,0,-dir.x);
+                float len=Vector3.Distance(s.a,s.b);
+                if(len<=18) continue;
+                Vector3 middle=(s.a+s.b)*.5f;
+                if(!priority && middle.sqrMagnitude>5200f*5200f) continue;
+                Vector3 p=middle+side*(s.width*.5f+2.3f);
+                if(Clear(p,2,i) && signCells.Add(Cell(p,priority?130:160)))
+                {
+                    StreetSign(root,p,dir,s.name);
+                    signCount++;
+                }
+            }
         string[] shopNames={"Chai Dhaba","Mobile Zone","Kiryana Store","Burger Point",
             "Garments House","City Pharmacy","Fresh Bakery","Auto Workshop",
             "Tea Stall","Electronics City","Pindi Chai Dhaba","Raja Mobile Plaza"};
@@ -270,21 +308,9 @@ public static class OsmCityBuilder
             var s=segments[i]; Vector3 dir=(s.b-s.a).normalized, side=new Vector3(dir.z,0,-dir.x);
             float len=Vector3.Distance(s.a,s.b);
             Vector3 middle=(s.a+s.b)*.5f;
-            if(s.width>=8 && len>25 && middle.sqrMagnitude<5200f*5200f && signCount<380)
-            {
-                Vector3 p=middle+side*(s.width*.5f+2.3f);
-                var cell=Cell(p,140);
-                if(Clear(p,2,i) && signCells.Add(cell))
-                {
-                    string roadName=s.name;
-                    if(roadName!="Unnamed road")
-                    {
-                        StreetSign(root,p,dir,roadName);
-                        signCount++;
-                    }
-                }
-            }
-            if(s.width>=11 && len>28 && middle.sqrMagnitude<1400f*1400f)
+            bool corridorRoad=System.Array.IndexOf(priorityRoads,s.name)>=0;
+            if(s.width>=11 && len>20 && (middle.sqrMagnitude<1400f*1400f || corridorRoad)
+               && rng.NextDouble()<.75)
             {
                 Vector3 p=middle-side*(s.width*.5f+2.4f);
                 if(Clear(p,1,i))
@@ -317,8 +343,7 @@ public static class OsmCityBuilder
             // Speed breakers: minor roads par junction se pehle, realistic
             // low profile (0.12 m) yellow/black stripes + ramp colliders.
             // Main roads (Murree Road waghera, width>=15) par breaker nahi hota.
-            if(s.width<=11 && len>48 && breakerCount<300 &&
-               Vector3.Distance(middle,anchor)<2400f && rng.NextDouble()<.5)
+            if(s.width<=11 && len>48 && breakerCount<430 && rng.NextDouble()<.38)
             {
                 Vector3 bp=s.a+dir*(len-22f);
                 float bw=Mathf.Max(3f,s.width-1.2f);
@@ -341,7 +366,7 @@ public static class OsmCityBuilder
             }
             // Potholes: visual dark patches (physics bump jaan boojh kar nahi,
             // wheel phansne ka risk hota hai).
-            if(len>30 && potholeCount<500 && rng.NextDouble()<.35)
+            if(len>30 && potholeCount<750 && rng.NextDouble()<.3)
             {
                 Vector3 hp=s.a+dir*(float)(rng.NextDouble()*len)
                     +side*(float)(rng.NextDouble()-.5)*s.width*.6f+Vector3.up*.16f;
@@ -355,17 +380,27 @@ public static class OsmCityBuilder
             // AC unit, rooftop water tank. Sab batched meshes, detail par
             // collider nahi (building body par hai).
             float anchorDist=Vector3.Distance(middle,anchor);
-            // Stage 1: Murree Road corridor gets dense commercial frontage
-            // all the way to Faizabad, not only near Saddar.
+            // Frontage profiles per district, matched to the real area:
+            // Saddar bazaar = continuous tall shopfronts; Chakri Road =
+            // lower houses/small shops with gaps; Old Airport/Chaklala =
+            // mid-rise commercial; Murree Road dense to Faizabad (Stage 1).
             bool murree=s.name=="Murree Road";
-            bool dense=anchorDist<1900f || murree;
-            if(s.width<(dense?8:11)) continue;
-            float step=dense?16.5f:34f;
+            bool bazaar=s.name=="Mall Road"||s.name=="Bank Road"
+                ||s.name=="Haider Road (Lawrence Road)"
+                ||s.name=="Kashmir Road (Dalhousie Road)"||s.name=="Kashmir Road"
+                ||s.name=="Adamjee Road (Mackeson Road)"||s.name=="Adamjee Street"
+                ||s.name=="City Saddar Road";
+            bool chakri=s.name=="Chakri Road"||s.name=="Dhamial Road";
+            bool airport=s.name=="Old Airport Rd"||s.name=="Old Airport Road"
+                ||s.name=="New Chaklala Rd"||s.name=="Chaklala Ave";
+            bool dense=anchorDist<1900f || murree || bazaar || airport;
+            if(s.width<(dense||chakri?8:11)) continue;
+            float step=bazaar?13.5f:chakri?21f:dense?16.5f:34f;
             for(float t=step*.5f;t<len-4;t+=step)
                 foreach(float sign in new[]{-1f,1f})
                 {
-                    if(rng.NextDouble()<(dense?.06:.25)) continue;
-                    float depth=10f+(float)rng.NextDouble()*3f;
+                    if(rng.NextDouble()<(bazaar?.03:chakri?.3:dense?.06:.25)) continue;
+                    float depth=(chakri?8f:10f)+(float)rng.NextDouble()*3f;
                     float along=step-1.2f;
                     Vector3 p=s.a+dir*t+side*sign*(s.width*.5f+2f+depth*.5f);
                     if(!Clear(p,depth*.55f,i)) continue;
@@ -376,7 +411,10 @@ public static class OsmCityBuilder
                     if(overlap) continue;
                     if(!occupied.TryGetValue(cell,out var placed)) occupied[cell]=placed=new List<Vector3>();
                     placed.Add(p);
-                    float h=(anchorDist<800f?9f:murree?11f:dense?7f:6f)
+                    float h=bazaar?8f+(float)rng.NextDouble()*14f
+                        :chakri?5f+(float)rng.NextDouble()*6.5f
+                        :airport?8f+(float)rng.NextDouble()*13f
+                        :(anchorDist<800f?9f:murree?11f:dense?7f:6f)
                         +(float)rng.NextDouble()*(anchorDist<800f?15f:murree?17f:dense?12f:10f)
                         +(s.width>=15?4f:0f);
                     double tone=rng.NextDouble();
@@ -384,7 +422,7 @@ public static class OsmCityBuilder
                     wallBatch.OrientedBox(p,dir,new Vector3(depth,h,along));
                     Get(roofs,p).OrientedBox(p+Vector3.up*h,dir,
                         new Vector3(depth+.3f,.45f,along+.3f));
-                    if(s.width>=11)
+                    if(s.width>=11 || bazaar || chakri)
                     {
                         Vector3 front=p-side*sign*(depth*.5f+.06f);
                         bool flip=sign>0;
@@ -392,7 +430,7 @@ public static class OsmCityBuilder
                         var signBatch=rng.Next(3)==0?Get(signRed,front)
                             :rng.Next(2)==0?Get(signBlue,front):Get(signGreen,front);
                         signBatch.FrontQuad(front+Vector3.up*3.4f,dir,along*.85f,1.1f,flip);
-                        if(dense)
+                        if(dense||chakri)
                         {
                             // Thin, collider-free facade details face the street.
                             Vector3 outward=-side*sign;
@@ -413,7 +451,7 @@ public static class OsmCityBuilder
                             Get(metal,front).OrientedBox(
                                 front-side*sign*.3f+Vector3.up*(4.5f+(float)rng.NextDouble()*(h-5.5f)),
                                 dir,new Vector3(.5f,.6f,.8f)); // AC unit
-                        if(dense && shopSignCount<130 && rng.NextDouble()<.16)
+                        if((dense||chakri) && shopSignCount<200 && rng.NextDouble()<(bazaar?.24:.16))
                         {
                             var signGo=new GameObject("ShopSign");
                             signGo.transform.SetParent(root,false);
@@ -442,6 +480,12 @@ public static class OsmCityBuilder
         foreach(var b in paint.Values) b.Finish(root,MatHelper.Mat(new Color(.9f,.83f,.5f)),"Road markings",false);
         foreach(var b in walls.Values) b.Finish(root,facade,"Building cell",true);
         foreach(var b in mapped.Values) b.Finish(root,facade,"Mapped building cell",true);
+        var facadeCommercial=MatHelper.Textured(Resources.Load<Texture2D>("Textures/building_facade"),new Color(.9f,.94f,1f),1,1);
+        var facadeHouse=MatHelper.Textured(Resources.Load<Texture2D>("Textures/building_facade"),new Color(1f,.9f,.76f),1,1);
+        var facadeCivic=MatHelper.Textured(Resources.Load<Texture2D>("Textures/building_facade"),new Color(.94f,.9f,.84f),1,1);
+        foreach(var b in mappedCommercial.Values) b.Finish(root,facadeCommercial,"Mapped building cell",true);
+        foreach(var b in mappedHouse.Values) b.Finish(root,facadeHouse,"Mapped building cell",true);
+        foreach(var b in mappedCivic.Values) b.Finish(root,facadeCivic,"Mapped building cell",true);
         var pavement=MatHelper.Textured(Resources.Load<Texture2D>("Textures/concrete_pavement"),Color.white,1,1);
         foreach(var b in walks.Values) b.Finish(root,pavement,"Pavement",false);
         foreach(var b in trunks.Values) b.Finish(root,MatHelper.Mat(new Color(.34f,.23f,.15f)),"Tree trunks",false);

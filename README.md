@@ -173,7 +173,32 @@ kare ga, phir Stage 2 Saddar, Stage 3 Chakri Road, Stage 4 Old Airport.
 - **Streaming:** door ke city cells (720 m se aage) aur signs (380 m se
   aage) band ho jate hain, qareeb aane par load hote hain. Mobile FPS ke
   liye hai.
-- **Missing data (invent nahi kiya):** "Pappu ke Pakoray" aur "Rania Mall"
-  ki positions Tayyab mark kare ga, tabhi lagen ge. Chakri Road ka data
-  abhi map mein nahi hai (Stage 3 se pehle chahiye hoga). Agar Tayyab ke
-  paas apna GeoJSON hai to wo bhej de, usi se roads ban jayen gi.
+- **Missing data (invent nahi kiya):** Rania Mall Stage 2 mein OSM se mil
+  gaya. "Pappu ke Pakoray" ki verifiable position abhi tak nahi mili.
+
+## Stage 2: Saddar detail (27 Dec 2026)
+- **Mall Road wapas aa gayi:** OSM mein Mall Road ka naam Urdu mein tha, is
+  liye purani import mein ye road miss ho gayi thi. Ab Mall Road, Bank Road,
+  Haider Road, Kashmir Road, Adamjee Road/Street, City Saddar Road sab asal
+  OSM geometry par hain, naam walay sign boards ke saath.
+- **Bazaar frontage:** Saddar ki main roads par continuous unchi dukaanen
+  (har ~13.5 m), shutter, rang-biranga sign board, awning, AC, khirkiyan,
+  footpath, parked cars/rickshaws aur food stalls. Kuch sign boards par
+  fictional naam hain, asal jagahon ke naam OSM se hain.
+- **Asal jagahen (OSM POI, asal position par):** Rania Mall, Gakhar Plaza,
+  Zarkon Plaza, Computer Market, Mobile Phone Plaza, Flashmans Hotel,
+  Pearl Continental Hotel, Mei Kong, Tehzeeb Bakers waghera — kul 90 POI
+  sign boards Saddar mein. **Rania Mall** OSM building footprint (7 floors)
+  ke saath hai, Plot 63 Bank Road Saddar.
+- **Building footprints:** Saddar ki 223 asal OSM building outlines add
+  huin (unchaai floors se jahan mapped hai), commercial/house/civic rang
+  alag. Kul map: 968 roads, 9,663 segments, 236 footprints.
+- **Area boards:** Kamran Chowk, Lalkurti, Gawalmandi, Mohanpura. Minimap
+  aur GPS par bhi ye naam aate hain. Distance board par ab Chakri Road aur
+  Old Airport bhi hain (Stage 3/4 ke baad distances asal route se).
+- **"Pappu ke Pakoray":** OSM aur web par is naam ki koi verifiable
+  position nahi mili, is liye invent kar ke nahi lagaya. Tayyab exact jagah
+  bata de to usi position par lag jayega. Generic "Pakora Stall" stalls
+  Saddar mein mojood hain.
+- **Map data:** © OpenStreetMap contributors, ODbL. Credits map screen par
+  aur ASSETS-LICENSES.md mein hain.

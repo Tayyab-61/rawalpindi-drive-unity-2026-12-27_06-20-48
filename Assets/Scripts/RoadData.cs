@@ -3,10 +3,11 @@ using UnityEngine;
 
 [Serializable] public class LatLng { public double lat; public double lng; }
 [Serializable] public class RoadDef { public string name; public float width; public LatLng[] points; public long[] nodes; public int oneway; }
-[Serializable] public class BuildingDef { public float height; public LatLng[] points; }
+[Serializable] public class BuildingDef { public float height; public string kind; public string name; public LatLng[] points; }
+[Serializable] public class PoiDef { public string name; public string kind; public double lat; public double lng; }
 [Serializable] public class AreaDef { public string name; public double lat; public double lng; }
 [Serializable] public class StationDef { public string name; public double lat; public double lng; }
-[Serializable] public class RoadNetwork { public bool isOsm; public string note; public double originLat; public double originLng; public float worldScale; public RoadDef[] roads; public AreaDef[] areas; public BuildingDef[] buildings; public StationDef[] stations; }
+[Serializable] public class RoadNetwork { public bool isOsm; public string note; public double originLat; public double originLng; public float worldScale; public RoadDef[] roads; public AreaDef[] areas; public BuildingDef[] buildings; public StationDef[] stations; public PoiDef[] pois; }
 
 public static class GeoConvert
 {

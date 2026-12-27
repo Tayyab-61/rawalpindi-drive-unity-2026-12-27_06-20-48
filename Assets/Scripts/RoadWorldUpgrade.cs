@@ -297,7 +297,7 @@ public static class DistanceBoards
         var path = new List<Vector3>();
         // Board space is limited: main destinations only, Faizabad included.
         string[] boardAreas = { "Raja Bazaar", "Rawalpindi Railway Station",
-            "Liaquat Bagh", "Committee Chowk", "6th Road", "Faizabad" };
+            "Committee Chowk", "Faizabad", "Chakri Road", "Old Airport" };
         foreach (var area in areas)
         {
             if (area == areas[0]) continue;

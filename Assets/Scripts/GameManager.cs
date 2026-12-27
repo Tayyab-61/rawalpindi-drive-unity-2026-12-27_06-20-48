@@ -36,6 +36,8 @@ public class GameManager : MonoBehaviour
         DistanceBoards.Build(city.transform, city, Navigation.Planner);
         // Stage 1: Murree Road corridor (metro, stations, boards, stalls).
         MurreeCorridor.Build(city.transform, city);
+        // Stages 2-4: Saddar bazaar, Chakri Road, Old Airport/Chaklala detail.
+        DistrictDetail.Build(city.transform, city);
         // Distant city cells/signs stream in only near the player (mobile).
         gameObject.AddComponent<CityStreaming>().Init(city.transform);
         var traffic = gameObject.AddComponent<TrafficAI>(); traffic.Init(city, 42);
