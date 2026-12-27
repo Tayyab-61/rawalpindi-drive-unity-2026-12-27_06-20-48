@@ -65,7 +65,7 @@ STAGES = {
     ),
     4: dict(
         label="Old Airport / Chaklala",
-        bbox=(33.565, 73.045, 33.625, 73.125),
+        bbox=(33.565, 73.045, 33.635, 73.145),
         centre=None,
         corridor_names=("Old Airport Rd", "Old Airport Road", "New Chaklala Rd",
                         "Chaklala Ave", "Airport Road Flyover", "National Park Road"),

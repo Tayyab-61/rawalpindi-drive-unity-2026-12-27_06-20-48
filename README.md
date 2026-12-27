@@ -221,3 +221,34 @@ kare ga, phir Stage 2 Saddar, Stage 3 Chakri Road, Stage 4 Old Airport.
   chale. Kul map: 1,682 roads, 13,791 segments, 275 building footprints,
   105 POI signs. Traffic Chakri Road par bhi aata hai (player ke aas paas
   respawn), barriers har road par junction openings ke saath.
+
+## Stage 4: Old Airport / Chaklala (27 Dec 2026)
+- **Route:** Saddar/Murree Road se Old Airport Rd hotay hue Chaklala
+  Scheme 1, Chaklala Scheme 3, Gulistan Colony, Fazal Town aur Old Airport
+  tak. Asal road distance Saddar se Old Airport lagbhag **9.2 km**, wapas
+  interchange loop se **11.8 km** (check-map directed route se verify).
+  New Chaklala Rd aur Chaklala Ave bhi asal OSM geometry par hain.
+- **Side buildings:** Old Airport Road par mid-rise commercial frontage
+  (8-21 m), Chaklala ki galiyon mein ghar, footpaths, parked cars/
+  rickshaws, food stalls, street lights/trees. 300 asal OSM building
+  footprints is stage mein add huay.
+- **Asal jagahen:** Cinepax, Fatima Jinnah Women University, Tehzeeb
+  Bakers, McDonald's, Save Mart waghera ke sign boards asal OSM position
+  par. Area boards: Chaklala Scheme 1/3, Gulistan Colony, Fazal Town,
+  Old Airport.
+- **Sensitive jagahen:** airport/military sites jaan boojh kar undetailed
+  aur unnamed hain — sirf civilian roads aur buildings hain, koi security
+  detail nahi.
+- **Poori map ab:** 2,219 roads, 16,829 segments, lagbhag 569 km roads,
+  575 building footprints, 130 asal POI sign boards, 27 area naam.
+  Saddar se Faizabad (8.7 km), Chakri Road (17.4 km) aur Old Airport
+  (9.2 km) teeno routes connected hain.
+- **Credits:** Map data © OpenStreetMap contributors, ODbL
+  (openstreetmap.org/copyright). Game ke map screen par bhi ye credit hai.
+
+## Map stages summary
+Stage 1 Murree Road/Faizabad, Stage 2 Saddar detail, Stage 3 Chakri Road,
+Stage 4 Old Airport/Chaklala — chaaron ho gaye. Har stage ka test
+checklist FIX-NOTES.md mein hai. Sach baat: graphics stylized low-poly
+hain, photorealistic nahi; asal FPS aur Play test Tayyab ke PC/phone par
+hoga (is machine par Unity nahi hai).

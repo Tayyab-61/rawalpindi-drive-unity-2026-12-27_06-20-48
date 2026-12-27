@@ -394,3 +394,63 @@ area board us ki jagah Ranial (road par) rakha.
    RESET CAR se wapas road par aa jao. OPEN MAP par poori corridor dekho.
 8. GO ONLINE ride lo Chakri side par, GPS route follow karo.
 9. Wapas Saddar drive karo, beech mein road gap na ho.
+
+## Stage 4: Old Airport / Chaklala (27 Dec 2026)
+### Kya bana
+1. **OSM extract:** Old Airport Rd, New Chaklala Rd, Chaklala Ave, National
+   Park Road aur Chaklala ki civilian galiyan. Sirf civilian roads/
+   buildings; airport/military sensitive sites undetailed aur unnamed
+   hain, POI/building naam filter se bahar hain, koi security detail nahi.
+2. **Merge:** 592 roads (+3,237 segments) add, 55 island roads drop,
+   300 building footprints, 25 POI signs (Cinepax, Fatima Jinnah Women
+   University, Tehzeeb Bakers, McDonald's, Save Mart waghera asal OSM
+   position par).
+3. **Return route fix:** Old Airport Rd dual carriageway hai; eastbound
+   se wapas aane ka directed route interchange loop se banta hai, is liye
+   loop ki main roads bhi shamil ki gayin. Warna GPS wapas Saddar ka route
+   nahi de sakta tha.
+4. **Route verify (check-map, directed):** Saddar -> Old Airport 9.22 km,
+   Old Airport -> Saddar 11.83 km, Saddar -> Chaklala Scheme 3 4.80 km.
+   **ALL CHECKS PASS** — saaray 27 areas Saddar se reachable, teeno stage
+   routes dono taraf, Rania Mall present, sensitive POI naam nahi.
+5. **Side buildings:** Old Airport profile mid-rise commercial (8-21 m),
+   Chaklala galiyon mein ghar (footprints house rang mein), footpaths,
+   parked cars/rickshaws, stalls, lights/trees. Area boards: Chaklala
+   Scheme 1, Chaklala Scheme 3, Gulistan Colony, Fazal Town, Old Airport.
+6. **Poori map:** 2,219 roads, 16,829 segments, ~569 km roads, 575
+   building footprints, 130 POI signs, 27 areas. Streaming cells 720 m /
+   signs 380 m, traffic pooled 42, barriers streamed pool — mobile caps
+   barqarar hain.
+
+### Final audit (Stages 2-4)
+- C# saari 42 files brace/paren/bracket balance theek, duplicate top-level
+  type names nahi, sirf Built-in shaders (MatHelper Standard; koi URP
+  shader reference naya code mein nahi, pink risk nahi).
+- Tayyab ki improvements preserve: VW Golf GTI real car, CinematicRenderer,
+  GraphicsControls, wet roads, physics — in files ko haath nahi lagaya.
+- Map data © OpenStreetMap contributors, ODbL: credit map screen, README
+  credits aur ASSETS-LICENSES.md mein hai. Trimmed extracts MapData/
+  rawalpindi-stage2/3/4-osm.json mein hain, merge Tools/merge-osm-stage.py
+  se dobara chal sakta hai.
+- Limits: is machine par Unity Editor nahi, Play test aur FPS test Tayyab
+  ke PC/phone par hoga. Graphics stylized low-poly hain, photorealistic
+  nahi. "Pappu ke Pakoray" ki verifiable position nahi mili, nahi lagaya
+  (Stage 2 notes dekho).
+
+### Stage 4 test checklist (isi order mein)
+1. GitHub se Pull karo, Unity 6000.7.1f1, Console mein red error na ho.
+2. Play, Saddar spawn. Distance board par Old Airport ki distance parho.
+3. Murree Road se Old Airport Rd par jao: HUD par "Old Airport Rd" aye,
+   dono taraf commercial buildings, parked cars, stalls nazar ayen.
+4. Chaklala Scheme 3 aur Scheme 1 ke area boards parho, galiyon mein
+   ghar dekho, side street se turn kar ke wapas main road par aao.
+5. Cinepax / Tehzeeb Bakers ke sign boards dhoondo.
+6. Old Airport board tak drive karo, phir GPS se wapas Saddar ka route
+   lo: interchange loop se wapas aana chahiye, dead end par na phanso.
+7. Traffic dekho: Old Airport Rd par gaariyan left lane, one-way ki
+   pabandi, junction par slow.
+8. OPEN MAP par Chaklala, Fazal Town, Old Airport naam dekho. Minimap
+   smooth chale.
+9. RESET CAR, GO ONLINE ride Old Airport side par try karo.
+10. Aakhir mein teeno routes yaad karo: Faizabad, Chakri Road, Old
+    Airport — jo bhi jagah asal se mukhtalif lage, screenshot bhej do.
