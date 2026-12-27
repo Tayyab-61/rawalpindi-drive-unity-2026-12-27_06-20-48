@@ -10,6 +10,9 @@ public class CityGenerator : MonoBehaviour
 {
     public RoadNetwork Network; public List<Vector3> RoadPoints = new List<Vector3>();
     public List<Vector3[]> RoadSegments = new List<Vector3[]>();
+    // Parallel to RoadSegments: real OSM width (metres) and one-way flag.
+    public List<float> RoadSegmentWidths = new List<float>();
+    public List<int> RoadSegmentOneway = new List<int>();
     System.Random rng = new System.Random(61);
     string[] shopNames = { "Chai Dhaba", "Mobile Zone", "Kiryana Store", "Burger Point", "Garments", "Pharmacy", "Bakery", "Auto Workshop", "Tea Stall", "Electronics" };
     Color[] buildingColors = { new Color(0.85f,0.78f,0.66f), new Color(0.75f,0.72f,0.68f), new Color(0.88f,0.82f,0.74f), new Color(0.7f,0.62f,0.55f), new Color(0.8f,0.75f,0.7f) };
@@ -25,7 +28,7 @@ public class CityGenerator : MonoBehaviour
         var ground = GameObject.CreatePrimitive(PrimitiveType.Plane); ground.name = "Ground";
         ground.transform.localScale = new Vector3(1600, 1, 1600);
         ground.GetComponent<Renderer>().material = MatHelper.Mat(new Color(0.45f,0.5f,0.38f));
-        RoadPoints.Clear(); RoadSegments.Clear();
+        RoadPoints.Clear(); RoadSegments.Clear(); RoadSegmentWidths.Clear(); RoadSegmentOneway.Clear();
         foreach (var road in Network.roads)
         {
             if (road?.points == null) continue;
@@ -37,7 +40,7 @@ public class CityGenerator : MonoBehaviour
                 if (i == 0) continue;
                 var q = road.points[i-1];
                 Vector3 b = GeoConvert.ToWorld(q.lat,q.lng,Network);
-                if ((a-b).sqrMagnitude > 1f) RoadSegments.Add(new[]{b,a});
+                if ((a-b).sqrMagnitude > 1f) { RoadSegments.Add(new[]{b,a}); RoadSegmentWidths.Add(road.width); RoadSegmentOneway.Add(road.oneway); }
             }
         }
         if (Network.isOsm)
@@ -80,7 +83,7 @@ public class CityGenerator : MonoBehaviour
                     samples++;
                     foreach (var col in Physics.OverlapBox(c,new Vector3(Mathf.Max(0.1f,road.width*0.5f-0.3f),0.6f,0.4f),rot,~0,QueryTriggerInteraction.Ignore))
                     {
-                        if (col.name=="OSM road cell" || col.name.EndsWith(" Surface") || col.attachedRigidbody || col.gameObject.name == "Ground") continue;
+                        if (col.name=="OSM road cell" || col.name=="RoadBarrier" || col.name.StartsWith("SpeedBreaker") || col.name.EndsWith(" Surface") || col.attachedRigidbody || col.gameObject.name == "Ground") continue;
                         blocked++;
                         Debug.LogWarning("Road obstruction on " + road.name + " at " + c + ": " + col.name,col);
                         break;
@@ -98,7 +101,7 @@ public class CityGenerator : MonoBehaviour
         Physics.SyncTransforms();
         foreach (var col in GetComponentsInChildren<Collider>(true))
         {
-            if (!col || col is MeshCollider) continue;
+            if (!col || col is MeshCollider || col.name=="RoadBarrier" || col.name.StartsWith("SpeedBreaker")) continue;
             Bounds b = col.bounds;
             Vector3 p = b.center; p.y = 0;
             float radius = new Vector2(b.extents.x,b.extents.z).magnitude;
@@ -297,12 +300,8 @@ public class CityGenerator : MonoBehaviour
     }
     void SpeedBreaker(Vector3 pos, Vector3 dir, float w)
     {
-        var sb = GameObject.CreatePrimitive(PrimitiveType.Cylinder); sb.name = "SpeedBreaker";
-        sb.transform.SetParent(transform, false); sb.transform.position = pos + Vector3.up * 0.02f;
-        sb.transform.rotation = Quaternion.LookRotation(dir) * Quaternion.Euler(0, 0, 90);
-        sb.transform.localScale = new Vector3(0.55f, w / 2f, 0.55f); // half-buried = jump/bump, suspension reacts
-        Destroy(sb.GetComponent<Collider>());
-        sb.GetComponent<Renderer>().material = MatHelper.Mat(new Color(0.9f,0.75f,0.15f));
+        // Realistic low Pakistani breaker with ramp colliders (shared builder).
+        SpeedBreakerBuilder.Build(transform, pos, dir.normalized, w);
     }
     void MetroPillars(Vector3 a, Vector3 b, float width)
     {

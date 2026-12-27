@@ -33,6 +33,27 @@ public static class OsmCityBuilder
             Quad(d,d+y,a+y,a,new Vector2(size.z/7,size.y/8));
             Quad(a+y,d+y,c+y,b+y,Vector2.one);
         }
+        // Box aligned to a road direction: size.x across, size.y up, size.z along.
+        public void OrientedBox(Vector3 p,Vector3 dir,Vector3 size)
+        {
+            Vector3 side=new Vector3(dir.z,0,-dir.x);
+            Vector3 x=side*size.x/2, y=Vector3.up*size.y, z=dir*size.z/2;
+            Vector3 a=p-x-z,b=p+x-z,c=p+x+z,d=p-x+z;
+            Quad(a,a+y,b+y,b,new Vector2(size.z/7,size.y/8));
+            Quad(b,b+y,c+y,c,new Vector2(size.x/7,size.y/8));
+            Quad(c,c+y,d+y,d,new Vector2(size.z/7,size.y/8));
+            Quad(d,d+y,a+y,a,new Vector2(size.x/7,size.y/8));
+            Quad(a+y,d+y,c+y,b+y,Vector2.one);
+        }
+        // Vertical quad facing -sideSign*side (toward the road), for shopfronts.
+        public void FrontQuad(Vector3 centre,Vector3 dir,float width,float height,bool flip)
+        {
+            Vector3 half=dir*width/2, up=Vector3.up*height;
+            if(flip) Quad(centre+half,centre+half+up,centre-half+up,centre-half,
+                new Vector2(width/4,height/3));
+            else Quad(centre-half,centre-half+up,centre+half+up,centre+half,
+                new Vector2(width/4,height/3));
+        }
         public void Canopy(Vector3 centre,float radius)
         {
             float[] heights={-1f,-.25f,.55f,1f};
@@ -118,13 +139,17 @@ public static class OsmCityBuilder
         var pole=MatHelper.Detail(root,"Sign pole",p+Vector3.up*1.25f,new Vector3(.12f,2.5f,.12f),new Color(.32f,.35f,.36f));
         var board=MatHelper.Detail(root,"Street sign",p+Vector3.up*2.5f,new Vector3(5f,1.05f,.14f),new Color(.06f,.28f,.31f));
         board.transform.rotation=Quaternion.LookRotation(dir);
-        var go=new GameObject("Street name"); go.transform.SetParent(root,false);
-        go.transform.position=p+Vector3.up*2.5f-dir*.09f;
-        go.transform.rotation=Quaternion.LookRotation(dir);
-        var text=go.AddComponent<TextMesh>(); text.text=name; text.fontSize=48; text.characterSize=.065f;
-        text.anchor=TextAnchor.MiddleCenter; text.alignment=TextAlignment.Center; text.color=Color.white;
-        var font=MatHelper.BuiltinFont();
-        if(font){text.font=font;WorldSign.Attach(go,font);}
+        // Dono taraf se parha jaye: oncoming aur opposite traffic dono ke liye.
+        foreach(float face in new[]{-1f,1f})
+        {
+            var go=new GameObject("Street name"); go.transform.SetParent(root,false);
+            go.transform.position=p+Vector3.up*2.5f+dir*face*.09f;
+            go.transform.rotation=Quaternion.LookRotation(dir*face);
+            var text=go.AddComponent<TextMesh>(); text.text=name; text.fontSize=48; text.characterSize=.065f;
+            text.anchor=TextAnchor.MiddleCenter; text.alignment=TextAlignment.Center; text.color=Color.white;
+            var font=MatHelper.BuiltinFont();
+            if(font){text.font=font;WorldSign.Attach(go,font);}
+        }
     }
     public static void Build(Transform root,RoadNetwork network)
     {
@@ -139,6 +164,15 @@ public static class OsmCityBuilder
         var trunks=new Dictionary<Vector2Int,Batch>();
         var leaves=new Dictionary<Vector2Int,Batch>();
         var metal=new Dictionary<Vector2Int,Batch>();
+        var wallsCream=new Dictionary<Vector2Int,Batch>();
+        var wallsBrick=new Dictionary<Vector2Int,Batch>();
+        var shutters=new Dictionary<Vector2Int,Batch>();
+        var signRed=new Dictionary<Vector2Int,Batch>();
+        var signBlue=new Dictionary<Vector2Int,Batch>();
+        var signGreen=new Dictionary<Vector2Int,Batch>();
+        var breakerYellow=new Dictionary<Vector2Int,Batch>();
+        var breakerBlack=new Dictionary<Vector2Int,Batch>();
+        var potholes=new Dictionary<Vector2Int,Batch>();
         const float gridSize=50;
         foreach(var road in network.roads)
         {
@@ -212,15 +246,22 @@ public static class OsmCityBuilder
                 if(!occupied.TryGetValue(cell,out var list)) occupied[cell]=list=new List<Vector3>();
                 list.Add(centre);
             }
+        Vector3 anchor=network.areas!=null && network.areas.Length>0
+            ? GeoConvert.ToWorld(network.areas[0].lat,network.areas[0].lng,network)
+            : Vector3.zero;
+        string[] shopNames={"Chai Dhaba","Mobile Zone","Kiryana Store","Burger Point",
+            "Garments House","City Pharmacy","Fresh Bakery","Auto Workshop",
+            "Tea Stall","Electronics City","Pindi Chai Dhaba","Raja Mobile Plaza"};
+        int shopSignCount=0, breakerCount=0, potholeCount=0;
         for(int i=0;i<segments.Count;i++)
         {
             var s=segments[i]; Vector3 dir=(s.b-s.a).normalized, side=new Vector3(dir.z,0,-dir.x);
             float len=Vector3.Distance(s.a,s.b);
             Vector3 middle=(s.a+s.b)*.5f;
-            if(s.width>=11 && len>25 && middle.sqrMagnitude<1800f*1800f && signCount<100)
+            if(s.width>=8 && len>25 && middle.sqrMagnitude<2200f*2200f && signCount<240)
             {
                 Vector3 p=middle+side*(s.width*.5f+2.3f);
-                var cell=Cell(p,100);
+                var cell=Cell(p,140);
                 if(Clear(p,2,i) && signCells.Add(cell))
                 {
                     string roadName=s.name;
@@ -259,25 +300,109 @@ public static class OsmCityBuilder
                     if(sign>0) Get(walks,c).Quad(a,b,b+off,a+off,new Vector2(len/5,1));
                     else Get(walks,c).Quad(a+off,b+off,b,a,new Vector2(len/5,1));
                 }
-            // Procedural frontage fills gaps outside mapped building footprints.
-            if(s.width<11) continue;
-            for(float t=16;t<len-8;t+=34)
+            // Speed breakers: minor roads par junction se pehle, realistic
+            // low profile (0.12 m) yellow/black stripes + ramp colliders.
+            // Main roads (Murree Road waghera, width>=15) par breaker nahi hota.
+            if(s.width<=11 && len>48 && breakerCount<300 &&
+               Vector3.Distance(middle,anchor)<2400f && rng.NextDouble()<.5)
+            {
+                Vector3 bp=s.a+dir*(len-22f);
+                float bw=Mathf.Max(3f,s.width-1.2f);
+                for(int stripe=0;stripe<7;stripe++)
+                {
+                    float off=-bw/2f+(stripe+.5f)*(bw/7f);
+                    var batch=stripe%2==0?Get(breakerYellow,bp):Get(breakerBlack,bp);
+                    batch.OrientedBox(bp+side*off+Vector3.up*.13f,dir,
+                        new Vector3(bw/7f,.12f,1.1f));
+                }
+                foreach(float rampSign in new[]{-1f,1f})
+                {
+                    var ramp=new GameObject("SpeedBreakerRamp");
+                    ramp.transform.SetParent(root,false);
+                    ramp.transform.position=bp+dir*rampSign*.28f+Vector3.up*.16f;
+                    ramp.transform.rotation=Quaternion.LookRotation(dir)*Quaternion.Euler(rampSign*13f,0,0);
+                    ramp.AddComponent<BoxCollider>().size=new Vector3(bw,.05f,.62f);
+                }
+                breakerCount++;
+            }
+            // Potholes: visual dark patches (physics bump jaan boojh kar nahi,
+            // wheel phansne ka risk hota hai).
+            if(len>30 && potholeCount<500 && rng.NextDouble()<.35)
+            {
+                Vector3 hp=s.a+dir*(float)(rng.NextDouble()*len)
+                    +side*(float)(rng.NextDouble()-.5)*s.width*.6f+Vector3.up*.16f;
+                Get(potholes,hp).Quad(hp-dir*.8f-side*.6f,hp+dir*.8f-side*.6f,
+                    hp+dir*.8f+side*.6f,hp-dir*.8f+side*.6f,Vector2.one);
+                potholeCount++;
+            }
+            // Continuous building frontage dono taraf, road ki direction mein
+            // aligned, footpath ke peeche. Saddar ke qareeb dense (har 16.5 m),
+            // door sparse. Shopfront: shutter, coloured sign board, awning,
+            // AC unit, rooftop water tank. Sab batched meshes, detail par
+            // collider nahi (building body par hai).
+            float anchorDist=Vector3.Distance(middle,anchor);
+            bool dense=anchorDist<1900f;
+            if(s.width<(dense?8:11)) continue;
+            float step=dense?16.5f:34f;
+            for(float t=step*.5f;t<len-4;t+=step)
                 foreach(float sign in new[]{-1f,1f})
                 {
-                    if(rng.NextDouble()<.25) continue;
-                    Vector3 p=s.a+dir*t+side*sign*(s.width*.5f+11);
-                    if(!Clear(p,11,i)) continue;
+                    if(rng.NextDouble()<(dense?.06:.25)) continue;
+                    float depth=10f+(float)rng.NextDouble()*3f;
+                    float along=step-1.2f;
+                    Vector3 p=s.a+dir*t+side*sign*(s.width*.5f+2f+depth*.5f);
+                    if(!Clear(p,depth*.55f,i)) continue;
                     var cell=Cell(p,20); bool overlap=false;
                     for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++)
                         if(occupied.TryGetValue(cell+new Vector2Int(x,z),out var list))
-                            foreach(var q in list) if(Vector3.Distance(p,q)<18) overlap=true;
+                            foreach(var q in list) if(Vector3.Distance(p,q)<13) overlap=true;
                     if(overlap) continue;
                     if(!occupied.TryGetValue(cell,out var placed)) occupied[cell]=placed=new List<Vector3>();
                     placed.Add(p);
-                    float h=6+(float)rng.NextDouble()*15;
-                    Vector3 size=new Vector3(12+(float)rng.NextDouble()*3,h,12+(float)rng.NextDouble()*3);
-                    Get(walls,p).Box(p,size);
-                    Get(roofs,p).Box(p+Vector3.up*h,new Vector3(size.x+.25f,.45f,size.z+.25f));
+                    float h=(anchorDist<800f?9f:dense?7f:6f)
+                        +(float)rng.NextDouble()*(anchorDist<800f?15f:dense?12f:10f)
+                        +(s.width>=15?4f:0f);
+                    double tone=rng.NextDouble();
+                    var wallBatch=tone<.45?Get(walls,p):tone<.75?Get(wallsCream,p):Get(wallsBrick,p);
+                    wallBatch.OrientedBox(p,dir,new Vector3(depth,h,along));
+                    Get(roofs,p).OrientedBox(p+Vector3.up*h,dir,
+                        new Vector3(depth+.3f,.45f,along+.3f));
+                    if(s.width>=11)
+                    {
+                        Vector3 front=p-side*sign*(depth*.5f+.06f);
+                        bool flip=sign>0;
+                        Get(shutters,front).FrontQuad(front,dir,along*.8f,3.2f,flip);
+                        var signBatch=rng.Next(3)==0?Get(signRed,front)
+                            :rng.Next(2)==0?Get(signBlue,front):Get(signGreen,front);
+                        signBatch.FrontQuad(front+Vector3.up*3.4f,dir,along*.85f,1.1f,flip);
+                        Get(metal,front).OrientedBox(
+                            front-side*sign*.7f+Vector3.up*3.25f,dir,
+                            new Vector3(1.4f,.08f,along*.8f)); // awning
+                        if(rng.NextDouble()<.4 && h>6f)
+                            Get(metal,front).OrientedBox(
+                                front-side*sign*.3f+Vector3.up*(4.5f+(float)rng.NextDouble()*(h-5.5f)),
+                                dir,new Vector3(.5f,.6f,.8f)); // AC unit
+                        if(dense && shopSignCount<70 && rng.NextDouble()<.16)
+                        {
+                            var signGo=new GameObject("ShopSign");
+                            signGo.transform.SetParent(root,false);
+                            signGo.transform.position=front-side*sign*.16f+Vector3.up*3.95f;
+                            signGo.transform.rotation=Quaternion.LookRotation(side*sign);
+                            var tm=signGo.AddComponent<TextMesh>();
+                            tm.text=shopNames[rng.Next(shopNames.Length)];
+                            tm.fontSize=56; tm.characterSize=.075f;
+                            tm.anchor=TextAnchor.MiddleCenter;
+                            tm.alignment=TextAlignment.Center;
+                            tm.color=Color.white;
+                            var shopFont=MatHelper.BuiltinFont();
+                            if(shopFont){tm.font=shopFont;WorldSign.Attach(signGo,shopFont);}
+                            shopSignCount++;
+                        }
+                    }
+                    if(rng.NextDouble()<.35)
+                        Get(metal,p).OrientedBox(
+                            p+Vector3.up*(h+.45f)+dir*(float)(rng.NextDouble()-.5)*along*.5f,
+                            dir,new Vector3(1.6f,1.1f,1.6f)); // rooftop water tank
                 }
         }
         var asphalt=MatHelper.Textured(Resources.Load<Texture2D>("Textures/asphalt_worn"),Color.white,1,1);
@@ -292,6 +417,18 @@ public static class OsmCityBuilder
         foreach(var b in leaves.Values) b.Finish(root,MatHelper.Mat(new Color(.20f,.43f,.23f)),"Tree canopies",false);
         foreach(var b in metal.Values) b.Finish(root,MatHelper.Mat(new Color(.28f,.32f,.34f)),"Street lights",false);
         foreach(var b in roofs.Values) b.Finish(root,MatHelper.Mat(new Color(.55f,.51f,.44f)),"Roof cell",false);
+        var facadeCream=MatHelper.Textured(Resources.Load<Texture2D>("Textures/building_facade"),new Color(1f,.92f,.78f),1,1);
+        var facadeBrick=MatHelper.Textured(Resources.Load<Texture2D>("Textures/building_facade"),new Color(.92f,.72f,.62f),1,1);
+        foreach(var b in wallsCream.Values) b.Finish(root,facadeCream,"Building cell",true);
+        foreach(var b in wallsBrick.Values) b.Finish(root,facadeBrick,"Building cell",true);
+        var shutterMat=MatHelper.Textured(Resources.Load<Texture2D>("Textures/shop_shutter"),Color.white,1,1);
+        foreach(var b in shutters.Values) b.Finish(root,shutterMat,"Shop shutters",false);
+        foreach(var b in signRed.Values) b.Finish(root,MatHelper.Mat(new Color(.82f,.2f,.14f),.1f,.45f),"Shop signs",false);
+        foreach(var b in signBlue.Values) b.Finish(root,MatHelper.Mat(new Color(.1f,.42f,.78f),.1f,.45f),"Shop signs",false);
+        foreach(var b in signGreen.Values) b.Finish(root,MatHelper.Mat(new Color(.08f,.55f,.28f),.1f,.45f),"Shop signs",false);
+        foreach(var b in breakerYellow.Values) b.Finish(root,MatHelper.Mat(new Color(.92f,.75f,.12f),0f,.35f),"Speed breakers",false);
+        foreach(var b in breakerBlack.Values) b.Finish(root,MatHelper.Mat(new Color(.1f,.1f,.1f),0f,.35f),"Speed breakers",false);
+        foreach(var b in potholes.Values) b.Finish(root,MatHelper.Mat(new Color(.07f,.07f,.08f),0f,.1f),"Potholes",false);
     }
 }
 

@@ -131,3 +131,23 @@ hai taake detailed area pehle dikhe.
 14. Android ke liye: menu RawalpindiDrive > Set Android Player Settings,
     phir Build Settings > Android > APK bana kar phone par test karo.
 Koi step fail ho to usi screen ka screenshot bhej do.
+
+## Real Rawalpindi map upgrade (27 Dec 2026)
+- **Virtual barriers:** gaari/bike road se bahar nahi ja sakti. Har road ke
+  dono kinaron par invisible colliders hain (player ke aas paas streamed,
+  junctions par turn ke liye opening). Traffic aur ride markers inhein
+  ignore karte hain.
+- **Real names/distances:** OSM road names walay sign boards dono taraf se,
+  HUD par current road ka naam, GPS asal metres/km mein (1 unit = 1 metre),
+  Saddar par green distance board asal route distances ke saath.
+- **Buildings:** dono taraf continuous shopfront frontage (shutter, sign
+  board, awning, AC, water tank), Saddar ke qareeb dense.
+- **Speed breakers:** chhoti roads par junction se pehle yellow/black,
+  0.12 m uncha realistic profile, ramp colliders. Main roads par nahi.
+- **Physics:** asal masses (rider/driver samait), load-based suspension,
+  realistic damping, anti-roll, speed-sensitive steering, bike lean.
+- **Traffic:** 42 cars/rickshaws/bikes, left lane, one-way pabandi, junction
+  par slow, follow/brake logic, player ke aas paas respawn.
+- Test checklist FIX-NOTES.md ke aakhir mein hai. Sach baat: graphics abhi
+  stylized low-poly hain, photorealistic nahi; Unity Play test Tayyab ke PC
+  par hoga.

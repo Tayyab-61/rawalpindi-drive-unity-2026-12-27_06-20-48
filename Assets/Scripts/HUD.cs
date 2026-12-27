@@ -142,9 +142,10 @@ public class HUD : MonoBehaviour
         {
             string phase=gm.Passengers.Current==PassengerSystem.State.ToPickup?"PICKUP":"DROP-OFF";
             string place=gm.Passengers.Current==PassengerSystem.State.ToPickup?gm.Passengers.FromArea:gm.Passengers.ToArea;
-            compass.text=phase+"  |  "+(nav.RouteAvailable?Mathf.RoundToInt(nav.Remaining)+" m":"Routing")+"\n"+place+"\n"+nav.Instruction;
+            string dist=nav.Remaining>=1000f?(nav.Remaining/1000f).ToString("0.0")+" km":Mathf.RoundToInt(nav.Remaining)+" m";
+            compass.text=phase+"  |  "+(nav.RouteAvailable?dist:"Routing")+"\n"+place+"\n"+nav.Instruction;
         }
-        else compass.text=area+"  |  Rawalpindi";
+        else compass.text=area+(nav!=null && nav.CurrentRoad!=""?"  |  "+nav.CurrentRoad:"  |  Rawalpindi");
     }
 }
 

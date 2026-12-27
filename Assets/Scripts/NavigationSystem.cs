@@ -6,6 +6,7 @@ public class NavigationSystem : MonoBehaviour
     public RoadNavigator Planner { get; private set; }
     public readonly List<Vector3> Route = new List<Vector3>();
     public string Area { get; private set; } = "Rawalpindi";
+    public string CurrentRoad { get; private set; } = "";
     public string Instruction { get; private set; } = "";
     public float Remaining { get; private set; }
     public bool RouteAvailable { get; private set; }
@@ -38,6 +39,9 @@ public class NavigationSystem : MonoBehaviour
         if(Time.time>=nextArea)
         {
             nextArea=Time.time+1;
+            // HUD par asal road ka naam (OSM name, 1 unit = 1 metre scale).
+            string road=Planner.RoadName(pos);
+            CurrentRoad=road=="Unnamed road"?"":road;
             string area=AreaAt(pos);
             if(area==pendingArea) areaSamples++; else {pendingArea=area;areaSamples=1;}
             if(area!=Area && (Area=="Rawalpindi" || areaSamples>=2))

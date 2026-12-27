@@ -16,10 +16,10 @@ public class VehicleController : MonoBehaviour
     public void Init(VehicleProfile p, WheelCollider[] w, Transform[] v)
     {
         Profile = p; wheels = w; visuals = v; rb = GetComponent<Rigidbody>();
-        rb.centerOfMass = new Vector3(0, -0.28f, 0.1f); // thora uncha CoM = BSI jaisa body roll, flip nahi hoga
+        rb.centerOfMass = new Vector3(0, -0.12f, 0.05f); // realistic CoM height: roll mehsoos ho, flip na ho
         bodyVisual = transform.Find("BodyVisual"); prevVel = Vector3.zero;
         rb.angularDamping = 0.4f; rb.linearDamping = 0.02f;
-        foreach (var wc in wheels) SetFriction(wc, p.grip, p.grip * 1.15f);
+        foreach (var wc in wheels) SetFriction(wc, p.grip, p.grip * 1.05f);
         var sgo = new GameObject("DamageSmoke"); sgo.transform.SetParent(transform, false); sgo.transform.localPosition = new Vector3(0, 0.8f, Profile.bodySize.z/2);
         smoke = sgo.AddComponent<ParticleSystem>();
         smoke.GetComponent<ParticleSystemRenderer>().sharedMaterial = MatHelper.SmokeMaterial(); var main = smoke.main; main.startColor = new Color(0.2f,0.2f,0.2f,0.5f); main.startSize = 0.8f; main.startLifetime = 1.2f;
@@ -81,13 +81,13 @@ public class VehicleController : MonoBehaviour
             wc.brakeTorque = brake;
             if (handbrake && !front) { wc.brakeTorque = Profile.brakeTorque * 1.6f; }
             // Handbrake drift: rear sideways grip drops
-            if (!front) SetFriction(wc, Profile.grip, handbrake ? Profile.grip * 0.45f : Profile.grip * 1.15f);
+            if (!front) SetFriction(wc, Profile.grip, handbrake ? Profile.grip * 0.45f : Profile.grip * 1.05f);
         }
         AntiRoll(0, 1); AntiRoll(2, 3);
         // Downforce grows with speed squared, keeps car planted
         rb.AddForce(-transform.up * SpeedKmh * SpeedKmh * 0.06f * (rb.mass / 800f));
         // Air drag
-        rb.AddForce(-rb.linearVelocity * rb.linearVelocity.magnitude * 0.012f * (rb.mass / 800f));
+        rb.AddForce(-rb.linearVelocity * rb.linearVelocity.magnitude * 0.018f * (rb.mass / 800f)); // aero drag
         // Body roll/pitch sway: acceleration se body jhukti hai (visual pivot par).
         Vector3 accel = (rb.linearVelocity - prevVel) / Mathf.Max(Time.fixedDeltaTime, 0.001f); prevVel = rb.linearVelocity;
         float latAcc = Vector3.Dot(accel, transform.right);
@@ -102,7 +102,7 @@ public class VehicleController : MonoBehaviour
         float travelL = 1f, travelR = 1f; WheelHit hit;
         bool gl = wheels[left].GetGroundHit(out hit); if (gl) travelL = (-wheels[left].transform.InverseTransformPoint(hit.point).y - wheels[left].radius) / wheels[left].suspensionDistance;
         bool gr = wheels[right].GetGroundHit(out hit); if (gr) travelR = (-wheels[right].transform.InverseTransformPoint(hit.point).y - wheels[right].radius) / wheels[right].suspensionDistance;
-        float force = (travelL - travelR) * 3400f * (rb.mass / 800f); // naram anti-roll = body roll nazar aata hai
+        float force = (travelL - travelR) * 2600f * (rb.mass / 800f); // anti-roll bar: roll kam, grip barqarar
         if (gl) rb.AddForceAtPosition(wheels[left].transform.up * -force, wheels[left].transform.position);
         if (gr) rb.AddForceAtPosition(wheels[right].transform.up * force, wheels[right].transform.position);
     }

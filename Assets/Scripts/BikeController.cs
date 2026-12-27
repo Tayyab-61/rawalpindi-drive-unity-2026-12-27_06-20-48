@@ -47,7 +47,7 @@ float speed01 = Mathf.Clamp01(SpeedKmh / Profile.topSpeedKmh);
         wheels[0].steerAngle = steerSmooth; wheels[1].motorTorque = motor;
         wheels[0].brakeTorque = brake * 0.7f; wheels[1].brakeTorque = MobileControls.GetHandbrake() ? Profile.brakeTorque * 1.5f : brake * 0.5f;
 // Lean: mod par bike andar ki taraf jhukti hai (BodyVisual pivot par).
-        float leanTarget = -steer * Mathf.Clamp01(SpeedKmh / 55f) * 34f;
+        float leanTarget = -steer * Mathf.Clamp01(SpeedKmh / 60f) * 38f; // speed ke saath lean, max ~38 degree
         leanSmooth = Mathf.Lerp(leanSmooth, leanTarget, Time.fixedDeltaTime * 5f);
         if (bodyVisual) bodyVisual.localRotation = Quaternion.Euler(0, 0, leanSmooth);
         // Wheelie: hard throttle at low speed lifts front (pitch torque). Stoppie: hard brake.
@@ -56,7 +56,7 @@ float speed01 = Mathf.Clamp01(SpeedKmh / Profile.topSpeedKmh);
         rb.AddForce(-transform.up * SpeedKmh * SpeedKmh * 0.01f);
         // Upright balance: bike ko seedha rakho, lean sirf visual hai
         Vector3 upErr = Vector3.Cross(transform.up, Vector3.up);
-        rb.AddTorque(upErr * rb.mass * 2.2f - rb.angularVelocity * rb.mass * 0.12f);
+        rb.AddTorque(upErr * rb.mass * 2.6f - rb.angularVelocity * rb.mass * 0.14f);
         if (SoundManager.Instance) SoundManager.Instance.SetEngine(Mathf.Clamp01(Rpm01 + Mathf.Abs(throttle) * 0.2f));
     }
     void Update()

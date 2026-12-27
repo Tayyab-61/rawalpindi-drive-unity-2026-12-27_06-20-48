@@ -11,17 +11,19 @@ public class VehicleProfile
 
 public static class VehicleCatalog
 {
-    // Fictional-ish names inspired by common Pakistani vehicles. Physics profiles differ per vehicle.
+    // Fictional-ish names inspired by common Pakistani vehicles. Masses are
+    // realistic kerb weight + rider/driver (~75 kg); top speeds are realistic
+    // for each class. Physics profiles differ per vehicle.
     public static VehicleProfile[] All = new VehicleProfile[]
     {
-        new VehicleProfile{id="cd70",displayName="CD-70 Style Bike",isBike=true,mass=95,engineTorque=55,topSpeedKmh=85,grip=1.1f,brakeTorque=350,steerAngle=32,gearRatios=new[]{3.2f,2.1f,1.5f,1.1f},finalDrive=3.0f,color=new Color(0.75f,0.1f,0.1f),price=0,bodySize=new Vector3(0.45f,0.65f,1.9f),wheelRadius=0.31f},
-        new VehicleProfile{id="cg125",displayName="125 Style Bike",isBike=true,mass=110,engineTorque=85,topSpeedKmh=110,grip=1.25f,brakeTorque=450,steerAngle=30,gearRatios=new[]{3.0f,2.0f,1.45f,1.1f,0.9f},finalDrive=2.8f,color=new Color(0.1f,0.1f,0.12f),price=25000,bodySize=new Vector3(0.48f,0.7f,2.0f),wheelRadius=0.32f},
-        new VehicleProfile{id="ybr",displayName="YBR Style Bike",isBike=true,mass=125,engineTorque=95,topSpeedKmh=115,grip=1.4f,brakeTorque=550,steerAngle=30,gearRatios=new[]{3.1f,2.05f,1.5f,1.15f,0.92f},finalDrive=2.7f,color=new Color(0.05f,0.25f,0.7f),price=45000,bodySize=new Vector3(0.5f,0.72f,2.05f),wheelRadius=0.32f},
-        new VehicleProfile{id="gs150",displayName="GS-150 Style Bike",isBike=true,mass=135,engineTorque=115,topSpeedKmh=125,grip=1.35f,brakeTorque=600,steerAngle=29,gearRatios=new[]{3.0f,2.0f,1.45f,1.12f,0.9f},finalDrive=2.6f,color=new Color(0.15f,0.35f,0.2f),price=65000,bodySize=new Vector3(0.52f,0.75f,2.1f),wheelRadius=0.33f},
-        new VehicleProfile{id="mehran",displayName="Mehran Style Car",isBike=false,mass=650,engineTorque=320,topSpeedKmh=120,grip=1.15f,brakeTorque=900,steerAngle=34,gearRatios=new[]{3.4f,2.1f,1.4f,1.0f},finalDrive=3.8f,color=new Color(0.9f,0.9f,0.88f),price=0,bodySize=new Vector3(1.45f,0.95f,3.3f),wheelRadius=0.30f},
-        new VehicleProfile{id="alto",displayName="Alto Style Car",isBike=false,mass=720,engineTorque=380,topSpeedKmh=140,grip=1.3f,brakeTorque=1100,steerAngle=34,gearRatios=new[]{3.4f,2.0f,1.35f,1.0f,0.82f},finalDrive=3.7f,color=new Color(0.65f,0.7f,0.75f),price=80000,bodySize=new Vector3(1.5f,1.0f,3.45f),wheelRadius=0.31f},
-        new VehicleProfile{id="cultus",displayName="Cultus Style Car",isBike=false,mass=820,engineTorque=480,topSpeedKmh=155,grip=1.45f,brakeTorque=1300,steerAngle=33,gearRatios=new[]{3.3f,1.95f,1.35f,1.0f,0.8f},finalDrive=3.6f,color=new Color(0.2f,0.45f,0.75f),price=140000,bodySize=new Vector3(1.6f,1.02f,3.6f),wheelRadius=0.32f},
-        new VehicleProfile{id="wagonr",displayName="Wagon R Style Car",isBike=false,mass=850,engineTorque=520,topSpeedKmh=160,grip=1.45f,brakeTorque=1400,steerAngle=34,gearRatios=new[]{3.3f,1.95f,1.35f,1.0f,0.8f},finalDrive=3.7f,color=new Color(0.75f,0.2f,0.18f),price=180000,bodySize=new Vector3(1.58f,1.18f,3.65f),wheelRadius=0.31f},
+        new VehicleProfile{id="cd70",displayName="CD-70 Style Bike",isBike=true,mass=157,engineTorque=78,topSpeedKmh=85,grip=1.1f,brakeTorque=350,steerAngle=32,gearRatios=new[]{3.2f,2.1f,1.5f,1.1f},finalDrive=3.0f,color=new Color(0.75f,0.1f,0.1f),price=0,bodySize=new Vector3(0.45f,0.65f,1.9f),wheelRadius=0.31f},
+        new VehicleProfile{id="cg125",displayName="125 Style Bike",isBike=true,mass=182,engineTorque=118,topSpeedKmh=110,grip=1.25f,brakeTorque=450,steerAngle=30,gearRatios=new[]{3.0f,2.0f,1.45f,1.1f,0.9f},finalDrive=2.8f,color=new Color(0.1f,0.1f,0.12f),price=25000,bodySize=new Vector3(0.48f,0.7f,2.0f),wheelRadius=0.32f},
+        new VehicleProfile{id="ybr",displayName="YBR Style Bike",isBike=true,mass=198,engineTorque=132,topSpeedKmh=115,grip=1.4f,brakeTorque=550,steerAngle=30,gearRatios=new[]{3.1f,2.05f,1.5f,1.15f,0.92f},finalDrive=2.7f,color=new Color(0.05f,0.25f,0.7f),price=45000,bodySize=new Vector3(0.5f,0.72f,2.05f),wheelRadius=0.32f},
+        new VehicleProfile{id="gs150",displayName="GS-150 Style Bike",isBike=true,mass=212,engineTorque=155,topSpeedKmh=125,grip=1.35f,brakeTorque=600,steerAngle=29,gearRatios=new[]{3.0f,2.0f,1.45f,1.12f,0.9f},finalDrive=2.6f,color=new Color(0.15f,0.35f,0.2f),price=65000,bodySize=new Vector3(0.52f,0.75f,2.1f),wheelRadius=0.33f},
+        new VehicleProfile{id="mehran",displayName="Mehran Style Car",isBike=false,mass=715,engineTorque=340,topSpeedKmh=120,grip=1.15f,brakeTorque=900,steerAngle=34,gearRatios=new[]{3.4f,2.1f,1.4f,1.0f},finalDrive=3.8f,color=new Color(0.9f,0.9f,0.88f),price=0,bodySize=new Vector3(1.45f,0.95f,3.3f),wheelRadius=0.30f},
+        new VehicleProfile{id="alto",displayName="Alto Style Car",isBike=false,mass=795,engineTorque=405,topSpeedKmh=140,grip=1.3f,brakeTorque=1100,steerAngle=34,gearRatios=new[]{3.4f,2.0f,1.35f,1.0f,0.82f},finalDrive=3.7f,color=new Color(0.65f,0.7f,0.75f),price=80000,bodySize=new Vector3(1.5f,1.0f,3.45f),wheelRadius=0.31f},
+        new VehicleProfile{id="cultus",displayName="Cultus Style Car",isBike=false,mass=895,engineTorque=505,topSpeedKmh=155,grip=1.45f,brakeTorque=1300,steerAngle=33,gearRatios=new[]{3.3f,1.95f,1.35f,1.0f,0.8f},finalDrive=3.6f,color=new Color(0.2f,0.45f,0.75f),price=140000,bodySize=new Vector3(1.6f,1.02f,3.6f),wheelRadius=0.32f},
+        new VehicleProfile{id="wagonr",displayName="Wagon R Style Car",isBike=false,mass=925,engineTorque=545,topSpeedKmh=160,grip=1.45f,brakeTorque=1400,steerAngle=34,gearRatios=new[]{3.3f,1.95f,1.35f,1.0f,0.8f},finalDrive=3.7f,color=new Color(0.75f,0.2f,0.18f),price=180000,bodySize=new Vector3(1.58f,1.18f,3.65f),wheelRadius=0.31f},
     };
 }
 
@@ -215,17 +217,25 @@ public static class VehicleFactory
         {
             var wgo = new GameObject("WheelCollider" + i); wgo.transform.SetParent(root.transform, false); wgo.transform.localPosition = positions[i];
             var wc = wgo.AddComponent<WheelCollider>(); wc.radius = p.wheelRadius;
-            wc.suspensionDistance = p.isBike ? 0.20f : 0.32f; // lambi travel = speed breaker bounce (BSI feel)
+            wc.suspensionDistance = p.isBike ? 0.20f : 0.30f; // travel: breaker bounce, launch nahi
             var spring = wc.suspensionSpring;
-            spring.spring = p.mass * (p.isBike ? 48f : 22f);  // naram suspension, heavy body feel
-            spring.damper = spring.spring * 0.07f;             // kam damping = halka bounce/sway
+            // Spring static load se: har wheel par mass ka hissa, rest par
+            // takreeban 35% travel compress ho. Damper critical damping ka
+            // ~30% (car) / ~25% (bike): bounce mehsoos ho, pogo na kare.
+            float wheelLoad = p.mass * 9.81f / positions.Length;
+            spring.spring = wheelLoad / (wc.suspensionDistance * 0.35f);
+            float cornerMass = p.mass / positions.Length;
+            spring.damper = 2f * Mathf.Sqrt(spring.spring * cornerMass) * (p.isBike ? 0.25f : 0.30f);
             spring.targetPosition = 0.5f;
-            wc.suspensionSpring = spring; wc.mass = p.isBike ? 8f : 24f; wc.wheelDampingRate = 0.4f;
+            wc.suspensionSpring = spring; wc.mass = p.isBike ? 8f : 24f; wc.wheelDampingRate = 0.25f;
+            wc.forceAppPointDistance = 0.08f;
             colliders[i] = wc;
             visuals[i] = BuildWheelVisual(root.transform, p, i);
         }
         if (p.isBike) { var bc = root.AddComponent<BikeController>(); bc.Init(p, colliders, visuals); }
         else { var vc = root.AddComponent<VehicleController>(); vc.Init(p, colliders, visuals); }
+        // Player layer: virtual road barriers sirf player ko rokti hain.
+        RoadLayers.SetLayerRecursive(root, RoadLayers.Player);
         return root;
     }
 

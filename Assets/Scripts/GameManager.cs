@@ -31,7 +31,10 @@ public class GameManager : MonoBehaviour
         Navigation = gameObject.AddComponent<NavigationSystem>(); Navigation.Init(city);
         Passengers = gameObject.AddComponent<PassengerSystem>(); Passengers.Init(city);
         camFollow = cam.gameObject.AddComponent<CameraFollow>();
-        var traffic = gameObject.AddComponent<TrafficAI>(); traffic.Init(city, 14);
+        // Virtual road-edge barriers: player sirf road par chale ga.
+        var barriers = gameObject.AddComponent<RoadBarrierSystem>(); barriers.Init(city);
+        DistanceBoards.Build(city.transform, city, Navigation.Planner);
+        var traffic = gameObject.AddComponent<TrafficAI>(); traffic.Init(city, 42);
     }
     // Mall Road Saddar segment (33.593,73.048)->(33.596,73.056) par saaf lane
     // spawn dhoondo. Purana fixed spawn road centre se 15.4m side par tha,
@@ -61,9 +64,9 @@ public class GameManager : MonoBehaviour
                     float score=(p-anchor).sqrMagnitude;
                     if(score>=best) continue;
                     bool blocked=false;
-                    foreach(var c in Physics.OverlapSphere(p+Vector3.up*1.2f,1.8f))
+                    foreach(var c in Physics.OverlapSphere(p+Vector3.up*1.2f,1.8f,~(1<<RoadLayers.Barrier)))
                     {
-                        if(c.name=="Ground" || c.name=="OSM road cell" || c.name.EndsWith(" Surface")) continue;
+                        if(c.name=="Ground" || c.name=="OSM road cell" || c.name.StartsWith("SpeedBreaker") || c.name.EndsWith(" Surface")) continue;
                         blocked=true; break;
                     }
                     if(blocked) continue;

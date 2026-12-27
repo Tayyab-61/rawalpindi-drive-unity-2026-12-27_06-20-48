@@ -197,20 +197,8 @@ public static class SaddarSlice
     }
     static void SpeedBreaker(Transform root, Vector3 pos, Vector3 dir, float w)
     {
-        Quaternion rot = Quaternion.LookRotation(dir);
-        int stripes = 9;
-        for (int i = 0; i < stripes; i++)
-        {
-            float off = -w/2f + (i+0.5f)*(w/stripes);
-            Vector3 side = new Vector3(dir.z,0,-dir.x);
-            var sb = GameObject.CreatePrimitive(PrimitiveType.Cylinder); sb.name = "SaddarSpeedBreaker";
-            sb.transform.SetParent(root,false);
-            sb.transform.position = pos + side*off + Vector3.up*0.10f;
-            sb.transform.rotation = rot * Quaternion.Euler(0,0,90);
-            sb.transform.localScale = new Vector3(0.6f, w/stripes/2f, 0.6f);
-            Object.Destroy(sb.GetComponent<Collider>());
-            sb.GetComponent<Renderer>().material = MatHelper.Mat(i%2==0 ? new Color(0.92f,0.75f,0.12f) : new Color(0.1f,0.1f,0.1f),0f,0.35f);
-        }
+        // Realistic low breaker with ramp colliders (shared builder).
+        SpeedBreakerBuilder.Build(root, pos, dir, w);
     }
     static void Zebra(Transform root, Vector3 pos, Vector3 dir, float w)
     {

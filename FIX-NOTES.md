@@ -156,3 +156,72 @@ ulta tha, HUD overlap tha. Phir har system ka code-audit playtest kiya.
    phir project dobara kholo (Unity dobara import karega, kuch minute lagenge).
 5. Menu **RawalpindiDrive > Setup Scene**, zaroorat paray to Editor restart,
    `Assets/Scenes/Main.unity` kholo, **Play** dabao.
+
+## Real Rawalpindi map upgrade (27 Dec 2026)
+Tayyab ki request: roads bilkul real Rawalpindi jaisi, side buildings, road
+names aur distances real, speed breakers realistic, real physics, traffic
+zyada aur realistic, aur gaari/bike road se bahar na ja sakay (virtual
+barrier). Best method jo bade driving games (GTA / Bus Simulator Indonesia)
+use karte hain wohi lagaya: invisible boundary colliders + OSM road graph.
+
+1. **Virtual barriers (gaari road se bahar nahi jayegi):** har road ke dono
+   kinaron ke bilkul bahar invisible colliders hain. 163 km roads par 11,824
+   barrier chunks pehle se calculate hote hain, lekin sirf player ke 230 m
+   ke andar walay 440 pooled colliders active hote hain (mobile FPS ke liye).
+   Junctions par crossing road ki width jitni opening chhodi hai taake turn
+   hamesha ho sakay, aur jo chunk kisi doosri road ko cross kare wo skip ho
+   jata hai. Barrier apni physics layer par hai: player takrata hai, traffic
+   AI aur ride markers ignore karte hain. Agar physics glitch se gaari phir
+   bhi road se door chali jaye to safety net khud RESET CAR kar deta hai.
+2. **Real road names:** OSM names walay street sign boards ab dono taraf se
+   parhay ja sakte hain, zyada boards (240 tak, Murree Road, Kashmir Road,
+   Liaqat Road waghera asal naam). HUD par upar current road ka asal naam
+   bhi aata hai.
+3. **Real distances:** world scale 1 unit = 1 metre hai (lat/lng conversion
+   metres mein hai, worldScale=1). GPS distance asal route metres/km mein
+   hai, 1000 m se zyada ho to km mein dikhta hai. Saddar ke paas green
+   distance board hai jis par Raja Bazaar, Railway Station, Liaquat Bagh aur
+   Committee Chowk ki asal route distances likhi hain.
+4. **Side buildings:** dono taraf continuous frontage, road ki direction mein
+   aligned, footpath ke peeche. Saddar ke 1.9 km andar har 16.5 m par
+   building, shopfront shutter, rang-biranga sign board, awning, AC unit,
+   chhat par paani ki tanki, kuch par fictional shop naam (Chai Dhaba, Mobile
+   Zone waghera). Teen wall tones (facade, cream, brick). Sab batched meshes
+   hain, detail par collider nahi.
+5. **Speed breakers:** chhoti roads (width 11 m tak) par junction se pehle
+   Pakistani yellow/black breaker, asal profile: 0.12 m uncha, 1.1 m gehra,
+   dono taraf ramp colliders, suspension bounce karegi, gaari launch nahi
+   hogi. Main roads (Murree Road waghera) par breaker nahi, jaisa asal mein
+   hota hai. Potholes visual hain (physics bump jaan boojh kar nahi).
+6. **Real physics:** masses asal hain rider/driver samait (CD-70 157 kg,
+   Mehran 715 kg, Alto 795 kg waghera), suspension spring static load se
+   calculate hoti hai, damper critical damping ka ~30%, anti-roll bar,
+   speed ke saath steering angle kam, bike lean speed ke saath 38 degree tak.
+7. **Traffic zyada aur realistic:** 14 se barha kar 42 vehicles (cars,
+   rickshaws, bikes), left lane (Pakistan left-hand traffic), one-way roads
+   ki pabandi, junction par slow, aage wali gaari ke peeche follow, player
+   saamne aye to brake, road class ke hisab se speed (main road ~54 km/h,
+   rickshaw slow). Door walay vehicles player ke aas paas respawn ho jate
+   hain taake traffic hamesha nazar aye, count capped hai FPS ke liye.
+   Headlights/taillights emissive hain, shaam ko nazar aate hain.
+
+Checks: 29 C# files brace/paren/bracket balance theek, duplicate type names
+nahi, obsolete APIs nahi, barrier chunk count Python simulation se verify
+(11,824 chunks, Saddar par 230 m mein 253 active, pool 440). Unity Editor is
+machine par nahi hai, is liye compile/Play test yahan nahi ho saka. Graphics
+abhi bhi stylized low-poly hain, photorealistic nahi. Error aye to Console
+ke sab se pehle red error ki photo bhej do.
+
+### Manual test checklist (isi order mein)
+1. Play dabao, Console mein red error na ho.
+2. CD-70 select karo, Saddar road par spawn ho, pink kuch na ho.
+3. Gaari ko footpath/building ki taraf chalao: kinare par invisible barrier
+   rokay gi, road se bahar nahi jayegi.
+4. Junction par left/right turn karo: turn hona chahiye, barrier nahi rokay gi.
+5. HUD par upar road ka asal naam check karo, street sign boards parho.
+6. Saddar distance board parho, distances km/m mein honi chahiyein.
+7. Chhoti road par speed breaker par guzro: halka bounce ho, launch na ho.
+8. Traffic dekho: left lane, junction par slow, tumhare saamne brake.
+9. GO ONLINE ride lo, GPS route aur distance follow karo, ride complete karo.
+10. RESET CAR button aur R key dono try karo.
+11. Ek car (Mehran/Alto) se steps 3-8 dobara check karo.

@@ -49,7 +49,7 @@ public class CameraFollow : MonoBehaviour
         float distance = delta.magnitude;
         if (distance < 0.01f) return desired;
         int count = Physics.SphereCastNonAlloc(from,0.18f,delta/distance,cameraHits,distance,
-            ~0,QueryTriggerInteraction.Ignore);
+            ~(1<<RoadLayers.Barrier),QueryTriggerInteraction.Ignore);
         float limit = distance;
         for (int i=0;i<count;i++)
         {
@@ -105,7 +105,7 @@ public class CameraFollow : MonoBehaviour
         {
             Vector3 from = Target.position + Vector3.up * 1.6f;
             Vector3 toCam = want - from; float dist = toCam.magnitude;
-            if (dist > 0.5f && Physics.Raycast(from, toCam / dist, out var hit, dist, ~0, QueryTriggerInteraction.Ignore)
+            if (dist > 0.5f && Physics.Raycast(from, toCam / dist, out var hit, dist, ~(1<<RoadLayers.Barrier), QueryTriggerInteraction.Ignore)
                 && !hit.transform.IsChildOf(Target))
                 want = from + (toCam / dist) * Mathf.Max(2.2f, hit.distance - 0.4f);
         }
