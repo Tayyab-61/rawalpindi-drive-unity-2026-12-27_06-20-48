@@ -92,6 +92,7 @@ public class HUD : MonoBehaviour
         areaText=MakeText(banner.transform,"",64,new Vector2(.5f,.5f),Vector2.zero,Color.white);
         areaText.alignment=TextAnchor.MiddleCenter;
         NavigationHUD.Build(root);
+        GraphicsControls.Build(root);
     }
     GameObject HoldButton(Transform root, string label, Vector2 anchor, Vector2 pos, System.Action<bool> set)
     {

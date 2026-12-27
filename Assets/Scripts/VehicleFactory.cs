@@ -20,7 +20,7 @@ public static class VehicleCatalog
         new VehicleProfile{id="cg125",displayName="125 Style Bike",isBike=true,mass=182,engineTorque=118,topSpeedKmh=110,grip=1.25f,brakeTorque=450,steerAngle=30,gearRatios=new[]{3.0f,2.0f,1.45f,1.1f,0.9f},finalDrive=2.8f,color=new Color(0.1f,0.1f,0.12f),price=25000,bodySize=new Vector3(0.48f,0.7f,2.0f),wheelRadius=0.32f},
         new VehicleProfile{id="ybr",displayName="YBR Style Bike",isBike=true,mass=198,engineTorque=132,topSpeedKmh=115,grip=1.4f,brakeTorque=550,steerAngle=30,gearRatios=new[]{3.1f,2.05f,1.5f,1.15f,0.92f},finalDrive=2.7f,color=new Color(0.05f,0.25f,0.7f),price=45000,bodySize=new Vector3(0.5f,0.72f,2.05f),wheelRadius=0.32f},
         new VehicleProfile{id="gs150",displayName="GS-150 Style Bike",isBike=true,mass=212,engineTorque=155,topSpeedKmh=125,grip=1.35f,brakeTorque=600,steerAngle=29,gearRatios=new[]{3.0f,2.0f,1.45f,1.12f,0.9f},finalDrive=2.6f,color=new Color(0.15f,0.35f,0.2f),price=65000,bodySize=new Vector3(0.52f,0.75f,2.1f),wheelRadius=0.33f},
-        new VehicleProfile{id="mehran",displayName="Mehran Style Car",isBike=false,mass=715,engineTorque=340,topSpeedKmh=120,grip=1.15f,brakeTorque=900,steerAngle=34,gearRatios=new[]{3.4f,2.1f,1.4f,1.0f},finalDrive=3.8f,color=new Color(0.9f,0.9f,0.88f),price=0,bodySize=new Vector3(1.45f,0.95f,3.3f),wheelRadius=0.30f},
+        new VehicleProfile{id="mehran",displayName="Golf MK7 GTI Taxi",isBike=false,mass=715,engineTorque=340,topSpeedKmh=120,grip=1.15f,brakeTorque=900,steerAngle=34,gearRatios=new[]{3.4f,2.1f,1.4f,1.0f},finalDrive=3.8f,color=new Color(0.9f,0.9f,0.88f),price=0,bodySize=new Vector3(1.68f,1.35f,3.9f),wheelRadius=0.30f},
         new VehicleProfile{id="alto",displayName="Alto Style Car",isBike=false,mass=795,engineTorque=405,topSpeedKmh=140,grip=1.3f,brakeTorque=1100,steerAngle=34,gearRatios=new[]{3.4f,2.0f,1.35f,1.0f,0.82f},finalDrive=3.7f,color=new Color(0.65f,0.7f,0.75f),price=80000,bodySize=new Vector3(1.5f,1.0f,3.45f),wheelRadius=0.31f},
         new VehicleProfile{id="cultus",displayName="Cultus Style Car",isBike=false,mass=895,engineTorque=505,topSpeedKmh=155,grip=1.45f,brakeTorque=1300,steerAngle=33,gearRatios=new[]{3.3f,1.95f,1.35f,1.0f,0.8f},finalDrive=3.6f,color=new Color(0.2f,0.45f,0.75f),price=140000,bodySize=new Vector3(1.6f,1.02f,3.6f),wheelRadius=0.32f},
         new VehicleProfile{id="wagonr",displayName="Wagon R Style Car",isBike=false,mass=925,engineTorque=545,topSpeedKmh=160,grip=1.45f,brakeTorque=1400,steerAngle=34,gearRatios=new[]{3.3f,1.95f,1.35f,1.0f,0.8f},finalDrive=3.7f,color=new Color(0.75f,0.2f,0.18f),price=180000,bodySize=new Vector3(1.58f,1.18f,3.65f),wheelRadius=0.31f},
@@ -65,6 +65,7 @@ public static class MatHelper
         if (m.HasProperty("_Color")) m.SetColor("_Color", c);         // Built-in / Sprites
         m.color = c;
     }
+    static readonly System.Collections.Generic.List<Material> roadMaterials=new System.Collections.Generic.List<Material>();
     static readonly System.Collections.Generic.Dictionary<string, Material> matCache =
         new System.Collections.Generic.Dictionary<string, Material>();
     public static Material Mat(Color c, float metallic = 0.1f, float smooth = 0.4f)
@@ -74,6 +75,7 @@ public static class MatHelper
         var m = new Material(LitShader());
         ApplyColor(m, c);
         if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", metallic);
+        if (metallic>=.5f && smooth>=.7f) smooth=Mathf.Min(.98f,smooth+.08f);
         if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", smooth);
         if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", smooth);
         matCache[key] = m; return m;
@@ -93,8 +95,28 @@ public static class MatHelper
             if (m.HasProperty("_BaseMap")) { m.SetTexture("_BaseMap", tex); m.SetTextureScale("_BaseMap", scale); }
             if (m.HasProperty("_MainTex")) { m.SetTexture("_MainTex", tex); m.SetTextureScale("_MainTex", scale); }
             m.mainTexture = tex; m.mainTextureScale = scale;
+            var normal=Resources.Load<Texture2D>("PBR/"+tex.name+"_normal");
+            var packed=Resources.Load<Texture2D>("PBR/"+tex.name+"_moc");
+            if(normal && m.HasProperty("_BumpMap"))
+            {
+                m.SetTexture("_BumpMap",normal); m.EnableKeyword("_NORMALMAP");
+                m.SetFloat("_BumpScale",tex.name=="asphalt_worn"?.7f:.45f);
+            }
+            if(packed && m.HasProperty("_MetallicGlossMap"))
+            {
+                m.SetTexture("_MetallicGlossMap",packed);
+                m.SetTexture("_OcclusionMap",packed);
+                m.EnableKeyword("_METALLICGLOSSMAP"); m.EnableKeyword("_OCCLUSIONMAP");
+                m.SetFloat("_GlossMapScale",1); m.SetFloat("_OcclusionStrength",.65f);
+            }
+            if(tex.name=="asphalt_worn") roadMaterials.Add(m);
         }
         matCache[key] = m; return m;
+    }
+    public static void SetRoadWetness(float wet)
+    {
+        foreach(var m in roadMaterials)
+            if(m && m.HasProperty("_GlossMapScale")) m.SetFloat("_GlossMapScale",1+wet*1.4f);
     }
     // Glowing material: Unlit shader use karo taake emission keyword variant
     // strip hone par sign board/headlight pink na ho jaye.
@@ -201,7 +223,15 @@ public static class VehicleFactory
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         var body = new GameObject("BodyVisual"); body.transform.SetParent(root.transform, false);
         var s = p.bodySize;
-        if (p.isBike) BuildBike(p, body.transform, s); else BuildCar(p, body.transform, s);
+        GameObject imported=null;
+        bool useImported=p.id=="mehran" && ImportedGolfVisual.TryLoad(out imported);
+        if(useImported) ImportedGolfVisual.BuildBody(imported,p,body.transform);
+        else if (p.isBike) BuildBike(p, body.transform, s);
+        else BuildCar(p, body.transform, s);
+        foreach(var part in body.GetComponentsInChildren<Renderer>())
+            if(part.name=="Body" || part.name=="Cabin" || part.name=="Roof" ||
+               part.name=="Tank" || part.name=="Seat" || part.name=="Engine" || part.name=="RiderBody")
+                part.shadowCastingMode=ShadowCastingMode.On;
         if (p.isBike) { var col = root.AddComponent<BoxCollider>(); col.center = new Vector3(0,0.7f,0); col.size = new Vector3(0.5f,1.2f,2.0f); }
         else { var col = root.AddComponent<BoxCollider>(); col.center = new Vector3(0,0.6f,0); col.size = new Vector3(s.x, 1.1f, s.z); }
 
@@ -212,6 +242,8 @@ public static class VehicleFactory
             ? new[]{ new Vector3(0,p.wheelRadius,wheelBase/2), new Vector3(0,p.wheelRadius,-wheelBase/2) }
             : new[]{ new Vector3(-track,p.wheelRadius,wheelBase/2), new Vector3(track,p.wheelRadius,wheelBase/2),
                      new Vector3(-track,p.wheelRadius,-wheelBase/2), new Vector3(track,p.wheelRadius,-wheelBase/2) };
+        if(useImported)
+            for(int i=0;i<positions.Length;i++) positions[i]=ImportedGolfVisual.WheelPosition(imported,p,i);
         var colliders = new WheelCollider[positions.Length]; var visuals = new Transform[positions.Length];
         for (int i = 0; i < positions.Length; i++)
         {
@@ -230,7 +262,7 @@ public static class VehicleFactory
             wc.suspensionSpring = spring; wc.mass = p.isBike ? 8f : 24f; wc.wheelDampingRate = 0.25f;
             wc.forceAppPointDistance = 0.08f;
             colliders[i] = wc;
-            visuals[i] = BuildWheelVisual(root.transform, p, i);
+            visuals[i] = useImported ? ImportedGolfVisual.BuildWheel(imported,p,root.transform,i) : BuildWheelVisual(root.transform,p,i);
         }
         if (p.isBike) { var bc = root.AddComponent<BikeController>(); bc.Init(p, colliders, visuals); }
         else { var vc = root.AddComponent<VehicleController>(); vc.Init(p, colliders, visuals); }
@@ -244,7 +276,8 @@ public static class VehicleFactory
         var vis = new GameObject("WheelVisual" + i); vis.transform.SetParent(parent, false);
         float d = p.wheelRadius * 2f, w = p.isBike ? 0.07f : 0.16f;
         // Tire (cylinder axis Y; controller rotation isay X axis par ghumata hai)
-        MatHelper.Cyl(vis.transform, "Tire", Vector3.zero, new Vector3(d, w, d), new Color(0.05f,0.05f,0.06f), default(Vector3), 0f, 0.25f);
+        var tire=MatHelper.Cyl(vis.transform, "Tire", Vector3.zero, new Vector3(d, w, d), new Color(0.05f,0.05f,0.06f), default(Vector3), 0f, 0.25f);
+        tire.GetComponent<Renderer>().shadowCastingMode=ShadowCastingMode.On;
         // Hubcap dono taraf dikhe is liye tire se halka sa chaura silver disc
         MatHelper.Cyl(vis.transform, "Hubcap", Vector3.zero, new Vector3(d*0.55f, w+0.02f, d*0.55f), new Color(0.75f,0.78f,0.82f), default(Vector3), 0.85f, 0.8f);
         MatHelper.Cyl(vis.transform, "HubCenter", Vector3.zero, new Vector3(d*0.18f, w+0.04f, d*0.18f), new Color(0.2f,0.2f,0.22f), default(Vector3), 0.7f, 0.6f);
@@ -367,7 +400,3 @@ public static class VehicleFactory
         head.GetComponent<Renderer>().material = MatHelper.Mat(new Color(0.9f,0.1f,0.1f),0.4f,0.6f);
     }
 }
-
-
-
-

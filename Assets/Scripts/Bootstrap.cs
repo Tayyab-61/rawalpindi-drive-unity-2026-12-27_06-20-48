@@ -33,21 +33,22 @@ public class Bootstrap : MonoBehaviour
         RenderSettings.ambientGroundColor = new Color(0.35f,0.3f,0.24f);
         RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared;
         RenderSettings.fogColor = new Color(0.82f,0.74f,0.62f); RenderSettings.fogDensity = 0.0016f;
-        var dn = gameObject.AddComponent<DayNightCycle>(); dn.Sun = sun;
+
         // Camera
         var camGo = new GameObject("Main Camera"); camGo.tag = "MainCamera";
         var cam = camGo.AddComponent<Camera>(); cam.nearClipPlane = 0.15f; cam.farClipPlane = 900f; cam.backgroundColor = new Color(0.55f,0.75f,0.92f);
         cam.clearFlags = RenderSettings.skybox ? CameraClearFlags.Skybox : CameraClearFlags.SolidColor; camGo.AddComponent<AudioListener>();
         camGo.transform.position = new Vector3(0, 60, -120);
+        var cinematic=camGo.AddComponent<CinematicRenderer>(); cinematic.Sun=sun;
+        camGo.AddComponent<PlanarRoadReflection>().Settings=cinematic;
         // Systems
         gameObject.AddComponent<SoundManager>();
         var gm = gameObject.AddComponent<GameManager>();
         var cityGo = new GameObject("City"); var city = cityGo.AddComponent<CityGenerator>(); city.Generate();
         gm.Setup(city, cam);
+        gameObject.AddComponent<RoadsideInstances>().Init(city,cam,cinematic);
+        gameObject.AddComponent<StreetLightPool>().Init(cinematic);
         gameObject.AddComponent<HUD>();
         gameObject.AddComponent<VehicleSelectUI>();
     }
 }
-
-
-

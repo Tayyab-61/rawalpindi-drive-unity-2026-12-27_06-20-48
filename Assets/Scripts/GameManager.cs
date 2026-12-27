@@ -17,7 +17,7 @@ public class GameManager : MonoBehaviour
         Time.fixedDeltaTime = 0.016f; Physics.defaultSolverIterations = 12; Physics.defaultSolverVelocityIterations = 4;
         Application.targetFrameRate = 60;
         // Full HD render target on capable phones; lower tiers in guide
-        if (Screen.currentResolution.height > 1080) Screen.SetResolution(Screen.currentResolution.width * 1080 / Screen.currentResolution.height, 1080, true);
+
         QualitySettings.antiAliasing = 2;
         QualitySettings.shadowDistance = 55f;
         QualitySettings.shadowCascades = 2;
@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
         var barriers = gameObject.AddComponent<RoadBarrierSystem>(); barriers.Init(city);
         DistanceBoards.Build(city.transform, city, Navigation.Planner);
         var traffic = gameObject.AddComponent<TrafficAI>(); traffic.Init(city, 42);
+        gameObject.AddComponent<TrafficInstanceRenderer>().Init(traffic,cam,cam.GetComponent<CinematicRenderer>());
     }
     // Mall Road Saddar segment (33.593,73.048)->(33.596,73.056) par saaf lane
     // spawn dhoondo. Purana fixed spawn road centre se 15.4m side par tha,
@@ -81,6 +82,7 @@ public class GameManager : MonoBehaviour
         MobileControls.Reset();
         FindSpawn(out spawnPos, out spawnRot);
         Player = VehicleFactory.Build(p, spawnPos, spawnRot);
+        Player.AddComponent<VehicleLighting>();
         camFollow.SetTarget(Player.transform);
         HUD.Instance?.ShowMessage(p.displayName + "  is ready. Tap GO ONLINE for a ride.");
         HUD.Instance?.RefreshStats();
@@ -119,4 +121,3 @@ public class GameManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.C)) CycleCamera(); // Front/Chase/Hood/Cockpit
     }
 }
-

@@ -22,6 +22,42 @@ public class BuiltinShaderAssets : IPreprocessBuildWithReport
             var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
             if(!mat) AssetDatabase.CreateAsset(new Material(shader),path);
             else if(mat.shader!=shader){mat.shader=shader;EditorUtility.SetDirty(mat);}
+            if(pair.Item1=="Standard")
+            {
+                mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+                if(mat && !mat.enableInstancing) { mat.enableInstancing=true; EditorUtility.SetDirty(mat); }
+            }
+        }
+        const string rendering="Assets/Resources/Rendering";
+        if(!AssetDatabase.IsValidFolder(rendering)) AssetDatabase.CreateFolder("Assets/Resources","Rendering");
+        foreach(var name in new[]{"Cinematic","WetReflection"})
+        {
+            var shader=AssetDatabase.LoadAssetAtPath<Shader>(rendering+"/"+name+".shader");
+            if(!shader) { Debug.LogWarning("Rendering shader not imported yet: "+name); continue; }
+            string path=rendering+"/"+name+".mat";
+            var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+            if(!mat) AssetDatabase.CreateAsset(new Material(shader),path);
+            else if(mat.shader!=shader) { mat.shader=shader; EditorUtility.SetDirty(mat); }
+        }
+        var standard=Shader.Find("Standard");
+        if(standard)
+        {
+            foreach(var variant in new[]{"PbrVariant","EmissionVariant"})
+            {
+                string path=folder+"/"+variant+".mat";
+                var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+                if(!mat) { mat=new Material(standard); AssetDatabase.CreateAsset(mat,path); }
+                mat.enableInstancing=true;
+                if(variant=="PbrVariant")
+                {
+                    mat.SetTexture("_BumpMap",AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/PBR/asphalt_worn_normal.png"));
+                    var packed=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/PBR/asphalt_worn_moc.png");
+                    mat.SetTexture("_MetallicGlossMap",packed); mat.SetTexture("_OcclusionMap",packed);
+                    mat.EnableKeyword("_NORMALMAP"); mat.EnableKeyword("_METALLICGLOSSMAP");
+                }
+                else { mat.EnableKeyword("_EMISSION"); mat.SetColor("_EmissionColor",Color.white); }
+                EditorUtility.SetDirty(mat);
+            }
         }
         AssetDatabase.SaveAssets();
     }

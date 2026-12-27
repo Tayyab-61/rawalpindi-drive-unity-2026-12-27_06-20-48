@@ -5,6 +5,14 @@ using UnityEngine.Rendering;
 // OSM road geometry, batched by 200 m cells. Buildings are procedural scenery.
 public static class OsmCityBuilder
 {
+    public static readonly List<Vector3> LampPositions=new List<Vector3>();
+    public static Material ShopSignMaterial(Color color)
+    {
+        var material=MatHelper.Mat(color,.1f,.45f);
+        material.EnableKeyword("_EMISSION");
+        material.SetColor("_EmissionColor",color*.12f);
+        return material;
+    }
     struct Segment
     {
         public Vector3 a,b;
@@ -153,6 +161,7 @@ public static class OsmCityBuilder
     }
     public static void Build(Transform root,RoadNetwork network)
     {
+        LampPositions.Clear();
         var segments=new List<Segment>();
         var grid=new Dictionary<Vector2Int,List<int>>();
         var roads=new Dictionary<Vector2Int,Batch>();
@@ -164,6 +173,9 @@ public static class OsmCityBuilder
         var trunks=new Dictionary<Vector2Int,Batch>();
         var leaves=new Dictionary<Vector2Int,Batch>();
         var metal=new Dictionary<Vector2Int,Batch>();
+        var lamps=new Dictionary<Vector2Int,Batch>();
+        var windowFrames=new Dictionary<Vector2Int,Batch>();
+        var windowGlass=new Dictionary<Vector2Int,Batch>();
         var wallsCream=new Dictionary<Vector2Int,Batch>();
         var wallsBrick=new Dictionary<Vector2Int,Batch>();
         var shutters=new Dictionary<Vector2Int,Batch>();
@@ -286,6 +298,8 @@ public static class OsmCityBuilder
                     {
                         Get(metal,p).Box(p,new Vector3(.15f,6.2f,.15f));
                         Get(metal,p).Box(p+Vector3.up*6.1f,new Vector3(.9f,.18f,.5f));
+                        Get(lamps,p).Box(p+Vector3.up*6.075f,new Vector3(.72f,.025f,.38f));
+                        LampPositions.Add(p+Vector3.up*5.95f);
                     }
                 }
             }
@@ -375,6 +389,20 @@ public static class OsmCityBuilder
                         var signBatch=rng.Next(3)==0?Get(signRed,front)
                             :rng.Next(2)==0?Get(signBlue,front):Get(signGreen,front);
                         signBatch.FrontQuad(front+Vector3.up*3.4f,dir,along*.85f,1.1f,flip);
+                        if(dense)
+                        {
+                            // Thin, collider-free facade details face the street.
+                            Vector3 outward=-side*sign;
+                            int columns=Mathf.Max(1,Mathf.FloorToInt(along/3));
+                            for(float floor=5.2f;floor+1.5f<h-.6f;floor+=3)
+                                for(int col=0;col<columns;col++)
+                                {
+                                    Vector3 centre=front+dir*((col+.5f)/columns-.5f)*along+Vector3.up*floor;
+                                    Get(windowFrames,centre).FrontQuad(centre,dir,1.65f,1.55f,flip);
+                                    Get(windowGlass,centre).FrontQuad(centre+outward*.025f+Vector3.up*.12f,
+                                        dir,1.40f,1.30f,flip);
+                                }
+                        }
                         Get(metal,front).OrientedBox(
                             front-side*sign*.7f+Vector3.up*3.25f,dir,
                             new Vector3(1.4f,.08f,along*.8f)); // awning
@@ -416,6 +444,9 @@ public static class OsmCityBuilder
         foreach(var b in trunks.Values) b.Finish(root,MatHelper.Mat(new Color(.34f,.23f,.15f)),"Tree trunks",false);
         foreach(var b in leaves.Values) b.Finish(root,MatHelper.Mat(new Color(.20f,.43f,.23f)),"Tree canopies",false);
         foreach(var b in metal.Values) b.Finish(root,MatHelper.Mat(new Color(.28f,.32f,.34f)),"Street lights",false);
+        foreach(var b in lamps.Values) b.Finish(root,MatHelper.Emissive(new Color(1,.76f,.40f)),"Lamp lenses",false);
+        foreach(var b in windowFrames.Values) b.Finish(root,MatHelper.Mat(new Color(.23f,.22f,.20f),.4f,.45f),"Window frames",false);
+        foreach(var b in windowGlass.Values) b.Finish(root,MatHelper.Mat(new Color(.13f,.22f,.27f),.8f,.88f),"Window glass",false);
         foreach(var b in roofs.Values) b.Finish(root,MatHelper.Mat(new Color(.55f,.51f,.44f)),"Roof cell",false);
         var facadeCream=MatHelper.Textured(Resources.Load<Texture2D>("Textures/building_facade"),new Color(1f,.92f,.78f),1,1);
         var facadeBrick=MatHelper.Textured(Resources.Load<Texture2D>("Textures/building_facade"),new Color(.92f,.72f,.62f),1,1);
@@ -423,9 +454,9 @@ public static class OsmCityBuilder
         foreach(var b in wallsBrick.Values) b.Finish(root,facadeBrick,"Building cell",true);
         var shutterMat=MatHelper.Textured(Resources.Load<Texture2D>("Textures/shop_shutter"),Color.white,1,1);
         foreach(var b in shutters.Values) b.Finish(root,shutterMat,"Shop shutters",false);
-        foreach(var b in signRed.Values) b.Finish(root,MatHelper.Mat(new Color(.82f,.2f,.14f),.1f,.45f),"Shop signs",false);
-        foreach(var b in signBlue.Values) b.Finish(root,MatHelper.Mat(new Color(.1f,.42f,.78f),.1f,.45f),"Shop signs",false);
-        foreach(var b in signGreen.Values) b.Finish(root,MatHelper.Mat(new Color(.08f,.55f,.28f),.1f,.45f),"Shop signs",false);
+        foreach(var b in signRed.Values) b.Finish(root,ShopSignMaterial(new Color(.82f,.2f,.14f)),"Shop signs",false);
+        foreach(var b in signBlue.Values) b.Finish(root,ShopSignMaterial(new Color(.1f,.42f,.78f)),"Shop signs",false);
+        foreach(var b in signGreen.Values) b.Finish(root,ShopSignMaterial(new Color(.08f,.55f,.28f)),"Shop signs",false);
         foreach(var b in breakerYellow.Values) b.Finish(root,MatHelper.Mat(new Color(.92f,.75f,.12f),0f,.35f),"Speed breakers",false);
         foreach(var b in breakerBlack.Values) b.Finish(root,MatHelper.Mat(new Color(.1f,.1f,.1f),0f,.35f),"Speed breakers",false);
         foreach(var b in potholes.Values) b.Finish(root,MatHelper.Mat(new Color(.07f,.07f,.08f),0f,.1f),"Potholes",false);

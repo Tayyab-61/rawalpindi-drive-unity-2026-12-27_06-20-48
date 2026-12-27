@@ -23,6 +23,10 @@ public class TrafficAI : MonoBehaviour
     // Junction adjacency: quantized endpoint -> segment indices touching it.
     readonly Dictionary<Vector2Int, List<int>> adjacency = new Dictionary<Vector2Int, List<int>>();
     float respawnTimer;
+    public void CollectVisualRoots(List<GameObject> roots)
+    {
+        foreach(var agent in agents) if(agent.go) roots.Add(agent.go);
+    }
 
     static Vector2Int NodeKey(Vector3 p) =>
         new Vector2Int(Mathf.RoundToInt(p.x * 2f), Mathf.RoundToInt(p.z * 2f));
