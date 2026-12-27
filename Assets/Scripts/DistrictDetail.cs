@@ -263,7 +263,7 @@ public static class DistrictDetail
         // Green area boards for the Stage 2-4 areas (real OSM place names).
         string[] districtAreas = { "Kamran Chowk", "Lalkurti", "Gawalmandi",
             "Mohanpura", "Dhamial", "Khalid Colony", "Pir Mehr Ali Shah Town",
-            "Misriot", "Kalas", "Chakri Road", "Chaklala Scheme 1",
+            "Misriot", "Ranial", "Chakri Road", "Chaklala Scheme 1",
             "Chaklala Scheme 3", "Gulistan Colony", "Fazal Town", "Old Airport" };
         if (net.areas != null)
             foreach (var area in net.areas)

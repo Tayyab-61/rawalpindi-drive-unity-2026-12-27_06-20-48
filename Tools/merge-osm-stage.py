@@ -30,7 +30,8 @@ SENSITIVE = ("military", "army", "air force", "armed forces", "paf ", "ghq",
              "brigade", "regiment", "corps", "naval", "ammunition", "ordnance",
              "airbase", "air base", "intelligence", "cantonment board",
              "askari", "officer", "garrison", "headquarter", "ministry of defence",
-             "maj gen", "major general", "afic", "afit", "fwo", "nust")
+             "maj gen", "major general", "afic", "afit", "fwo", "nust", "cmh",
+             "afip", "afpgmi", "pak forces", "forces academy")
 
 STAGES = {
     2: dict(
@@ -52,13 +53,13 @@ STAGES = {
         centre=None,
         corridor_names=("Chakri Road", "Dhamial Road", "Chakri Rd - Dhamial Rd Link",
                         "Gijra Rd-Chakri Rd Link"),
-        main_m=1000, minor_named_m=500, minor_m=300, service_m=180,
+        main_m=600, minor_named_m=350, minor_m=180, service_m=100,
         poi_cap=70, poi_spacing=60, building_cap=280, detail_m=450,
         areas=[("Dhamial", 33.5506, 73.0197),
                ("Khalid Colony", 33.5506, 73.0113),
                ("Pir Mehr Ali Shah Town", 33.5468, 72.9992),
                ("Misriot", 33.5163, 72.9842),
-               ("Kalas", 33.4892, 72.9569),
+               ("Ranial", 33.5392, 72.9795),
                ("Chakri Road", 33.49456, 72.9386)],
         note="Chakri Road corridor via Dhamial Road, capped at Kalas/M-2 side for mobile performance",
     ),
@@ -184,6 +185,8 @@ def main():
                 continue
             if english(e.get("tags", {})) in cfg["corridor_names"]:
                 g = [(p["lat"], p["lon"]) for p in e.get("geometry", [])]
+                if english(e.get("tags", {})) == "Dhamial Road":
+                    g = [pt for pt in g if pt[0] > 33.545]
                 corridor += list(zip(g, g[1:]))
 
     def ref_dist(p):
@@ -224,8 +227,8 @@ def main():
         for run, geo in runs:
             mid = (geo[len(geo) // 2]["lat"], geo[len(geo) // 2]["lon"])
             d = ref_dist(mid)
-            if cfg["corridor_names"] and name in cfg["corridor_names"]:
-                pass  # the corridor itself always stays
+            if cfg["corridor_names"] and name in cfg["corridor_names"] and d <= cfg["main_m"]:
+                pass  # the corridor itself always stays (near itself)
             elif hw in ("motorway", "trunk", "primary", "secondary", "tertiary"):
                 if cfg["corridor_names"] and d > cfg["main_m"]:
                     continue

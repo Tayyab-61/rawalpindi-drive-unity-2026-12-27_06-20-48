@@ -343,3 +343,54 @@ stylized low-poly hain, photorealistic nahi. FPS phone par test hoga.
    kare.
 10. Pappu ke Pakoray ki exact jagah yaad aye to bata do, warna generic
     Pakora Stall par guzara karo.
+
+## Stage 3: Chakri Road corridor (27 Dec 2026)
+### Kya bana
+1. **OSM extract:** Overpass se Chakri Road corridor (Saddar/Dhamial side
+   se south-west, M-2 side tak). Chakri Road OSM mein Dhamial junction
+   (33.5647, 73.0263) se shuru hoti hai; Saddar se connection Dhamial Road
+   ke northern hisse se hai jo pehle map mein adhoora tha, ab pura hai.
+2. **Merge:** 910 roads (+4,729 segments) add, 196 disconnected island
+   roads drop. Corridor filtering: main roads 600 m, named minor 350 m,
+   unnamed minor 180 m, service 100 m ke andar — warna south Rawalpindi
+   ki poori grid aa jati aur mobile par bojh padta. Kul: 1,682 roads,
+   13,791 segments, 275 building footprints (+39), 105 POI signs (+15).
+3. **Cap:** Chakri Road 33.488 lat par cap hai, M-2 interchange se pehle.
+   Wajah: performance aur motorway gameplay scope se bahar hai. Aakhir
+   wala point area "Chakri Road" (33.49456, 72.9386) hai, board laga hai.
+4. **Route verify (check-map, directed/one-way):** Saddar -> Chakri Road
+   17.44 km, Chakri Road -> Saddar 17.42 km, Saddar -> Dhamial 7.91 km,
+   Saddar -> Ranial 11.31 km. Saaray areas reachable.
+5. **Side buildings asal jaisi:** Chakri/Dhamial profile — 5-11.5 m unchay
+   ghar/chhoti dukaanen har 21 m, 30% gaps (khet/khaali plot wali feel),
+   shutter, sign board, khirkiyan, awning, water tank. Parked cars/
+   rickshaws, food stalls har ~250 m, street lights/trees corridor par.
+6. **Area boards (OSM place naam):** Dhamial, Khalid Colony, Pir Mehr Ali
+   Shah Town, Ranial, Misriot, Chakri Road. Minimap/GPS par bhi naam.
+   Distance board Saddar par Chakri Road ki asal route distance dikhata hai.
+7. **Traffic/barriers:** traffic graph poori corridor par chalta hai,
+   player ke aas paas respawn hota hai, left lane, junction turns.
+   Barriers har nayi road par hain, junction par openings.
+8. **Sensitive filter:** CMH/AFIP/AFPGMI/Pak Forces jaisay naam POI signs
+   se filter hain, sign nahi hote.
+
+Note: Chakri Road ke southern hisse par OSM mein named POIs boht kam hain,
+is liye wahan area boards + street name boards + generic stalls hain,
+invented naam nahi lagaye. Kalas gaon road se 1.3 km door tha, is liye
+area board us ki jagah Ranial (road par) rakha.
+
+### Stage 3 test checklist (isi order mein)
+1. GitHub se Pull karo, Unity 6000.7.1f1, Console mein red error na ho.
+2. Play, Saddar spawn. Distance board par Chakri Road ki distance parho.
+3. Kashmir Road se Dhamial Road par jao, phir Chakri Road par: HUD par
+   road naam badalta jaye (Dhamial Road, phir Chakri Road).
+4. Dhamial, Khalid Colony, Pir Mehr Ali Shah Town, Ranial ke area boards
+   parho. Dono taraf ghar/dukanein, gaps, parked rickshaws, stalls dekho.
+5. Side street mein turn karo aur wapas Chakri Road par aao: barrier turn
+   na rokay.
+6. Traffic dekho: Chakri Road par gaariyan left lane mein ayen, junction
+   par slow/turn hon.
+7. Aakhir tak drive karo: "CHAKRI ROAD" board ke paas road khatam ho,
+   RESET CAR se wapas road par aa jao. OPEN MAP par poori corridor dekho.
+8. GO ONLINE ride lo Chakri side par, GPS route follow karo.
+9. Wapas Saddar drive karo, beech mein road gap na ho.

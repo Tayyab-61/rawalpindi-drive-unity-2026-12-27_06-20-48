@@ -202,3 +202,22 @@ kare ga, phir Stage 2 Saddar, Stage 3 Chakri Road, Stage 4 Old Airport.
   Saddar mein mojood hain.
 - **Map data:** © OpenStreetMap contributors, ODbL. Credits map screen par
   aur ASSETS-LICENSES.md mein hain.
+
+## Stage 3: Chakri Road corridor (27 Dec 2026)
+- **Route:** Saddar se Kashmir Road/Dhamial Road hotay hue Chakri Road par
+  Dhamial, Khalid Colony, Pir Mehr Ali Shah Town, Ranial, Misriot se
+  guzar kar M-2 side tak. Asal road distance Saddar se Chakri Road ke
+  aakhir tak lagbhag **17.4 km** (check-map directed route se verify),
+  wapas bhi 17.4 km. Beech mein gap nahi.
+- **Cap:** Chakri Road M-2 interchange se pehle cap ki gayi hai (mobile
+  performance), aakhir mein area board "CHAKRI ROAD" hai. Motorway par
+  game nahi jati.
+- **Side buildings:** Chakri/Dhamial Road par asal jaisi profile — neechay
+  ghar aur chhoti dukaanen (5-11.5 m), gaps ke saath, shutter/sign board/
+  khirkiyan, footpath, parked cars/rickshaws, food stalls, street lights/
+  trees. Housing town ke naam OSM place data se area boards par hain.
+- **Data:** OpenStreetMap Overpass extract (© OpenStreetMap contributors,
+  ODbL), corridor ke qareeb minor streets rakhi gayin taake mobile smooth
+  chale. Kul map: 1,682 roads, 13,791 segments, 275 building footprints,
+  105 POI signs. Traffic Chakri Road par bhi aata hai (player ke aas paas
+  respawn), barriers har road par junction openings ke saath.

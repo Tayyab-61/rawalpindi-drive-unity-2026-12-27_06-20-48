@@ -64,7 +64,7 @@ for (const a of n.areas) {
 const routes = [
   ['Saddar', 'Faizabad'], ['Faizabad', 'Saddar'],
   ['Saddar', 'Chakri Road'], ['Chakri Road', 'Saddar'],
-  ['Saddar', 'Dhamial'], ['Saddar', 'Kalas'],
+  ['Saddar', 'Dhamial'], ['Saddar', 'Ranial'],
   ['Saddar', 'Old Airport'], ['Old Airport', 'Saddar'],
   ['Saddar', 'Chaklala Scheme 3'], ['Saddar', 'Kamran Chowk'],
 ];
